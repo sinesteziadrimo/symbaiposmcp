@@ -28,7 +28,8 @@ Asistentul face ce poate face omul din ecran, nimic în plus. O unealtă care li
 - **Gestionar Echipamente** — registrul, recepția și mutarea exemplarelor cu serie, împrumuturile, garanția la producător, rețeaua clientului.
 - **Manager de Proiect** — backlogul și sprinturile (`save_service_desk_project_item`, `set_service_desk_sprint_state`).
 - **Manager de Cont** — fișa firmei (`get_service_desk_account`), reînnoirile de licențe, devizul din tichet.
-- **Manager / Administrator** — echipe, program, termene, rutare, catalog, gardă, contracte, facturare (`list_service_desk_config` și uneltele `save_service_desk_…`).
+- **Responsabil Contracte și Facturare** — orele și piesele de facturat (`list_service_desk_unbilled`, `mark_service_desk_invoiced`), contractele de suport, situațiile de print (`process_service_desk_print_bill`) și licențele revândute; vede costurile și marjele, dar nu configurează.
+- **Manager / Administrator** — echipe, program, termene, rutare, catalog, gardă și tot ce are facturarea (`list_service_desk_config` și uneltele `save_service_desk_…`).
 - **Observator** — doar citește: situația, rapoartele, clienții.
 
 ## Rolurile prestabilite
