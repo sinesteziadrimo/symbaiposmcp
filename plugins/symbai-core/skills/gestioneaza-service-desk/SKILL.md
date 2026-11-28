@@ -1,0 +1,48 @@
+---
+name: gestioneaza-service-desk
+description: Symbai Service Desk pe rolul omului — tichete de suport (incidente și cereri), cozi și termene, răspunsuri către clienți, intervenții la client, incident major, aprobări, probleme și schimbări, bază de cunoștințe, clienți și sedii, proiecte în sprinturi, echipamente și exemplare cu serie, garanția la producător, print și licențe, gardă, configurare și facturarea suportului; plus rolurile prestabilite ale unei firme de suport. La „ce am de făcut azi”, „dă-mi următorul tichet”, „deschide un tichet”, „răspunde-i clientului”, „cine e de gardă”, „programează o intervenție”, „ce am de aprobat”, „unde e aparatul cu seria X”, „cum stăm cu clientul X”, „pune-l pe X în echipă”, „ce avem de facturat pe suport”, „fă rolurile pentru service desk”.
+---
+
+# Service Desk — lucrezi ca omul conexiunii, cu drepturile lui
+
+Citește întâi `knowledge/service-desk.md` (concepte, rolurile prestabilite, harta uneltelor, rețetele, capcanele) și ghidul viu al instanței: `citeste_instructiuni_agent(subiect: "service_desk")` — vine deja tăiat pe drepturile conexiunii, deci spune exact ce poți face aici.
+
+## Regula de aur
+
+Asistentul face ce poate face omul din ecran, nimic în plus. O unealtă care lipsește din catalog nu ține de rolul lui (sau instanța nu are încă versiunea): spune-i ce drept lipsește și cine îl poate da; nu ocoli prin SQL, alt cont sau interfață. Nimic nu pleacă la un client, nu se închide, nu se aprobă și nu se șterge fără vorba omului.
+
+## Cum pornești
+
+1. `verifica_conexiune` (firma și omul), apoi `cauta_tool` cu vorbele omului („cine e de gardă”, „dă-mi următorul tichet”) — căutarea duce la unealta care face treaba.
+2. Pentru o întrebare deschisă: `get_service_desk_my_day` (ziua omului) sau `get_service_desk_overview` (situația suportului).
+3. ID-urile de care au nevoie celelalte unelte: echipe, oameni, catalog → `get_service_desk_directory`; client → `search_service_desk_customers`; firmă → `list_service_desk_accounts`.
+
+## Ce face fiecare rol prin asistent
+
+- **Dispecer / Operator Helpdesk** — preia solicitarea și deschide tichetul (`create_service_desk_ticket`), caută în cunoștințe, propune răspunsul și îl trimite cu acordul omului (`reply_service_desk_ticket`), programează intervenții (`schedule_service_desk_visit`), „dă-mi următorul” (`take_next_service_desk_ticket`), notează timpul.
+- **Tehnician de Teren** — „unde merg azi” (`get_service_desk_my_day`), pasul intervenției (`update_service_desk_visit_status`), piesele (`add_service_desk_material`), citirea contorului (`record_service_desk_meter_reading`), raportul (`complete_service_desk_visit`).
+- **Inginer Suport** — tichete grele, trierea (`get_service_desk_insight`), problema din spate (`create_service_desk_problem`), ciorna de schimbare (`create_service_desk_change`), echipamentele, articolul din rezolvare (`save_service_desk_article`).
+- **Șef Echipă** — încărcarea oamenilor (`get_service_desk_team_load`), cozile întârziate, incidentul major, aprobările.
+- **Aprobator** — `list_service_desk_approvals`, apoi votul lui (`decide_service_desk_change`, `decide_service_desk_request`).
+- **Manager Schimbări și Probleme** — duce schimbarea de la ciornă la încheiere (`transition_service_desk_change`), ține problemele la zi.
+- **Gestionar Echipamente** — registrul, recepția și mutarea exemplarelor cu serie, împrumuturile, garanția la producător, rețeaua clientului.
+- **Manager de Proiect** — backlogul și sprinturile (`save_service_desk_project_item`, `set_service_desk_sprint_state`).
+- **Manager de Cont** — fișa firmei (`get_service_desk_account`), reînnoirile de licențe, devizul din tichet.
+- **Manager / Administrator** — echipe, program, termene, rutare, catalog, gardă, contracte, facturare (`list_service_desk_config` și uneltele `save_service_desk_…`).
+- **Observator** — doar citește: situația, rapoartele, clienții.
+
+## Rolurile prestabilite
+
+La „fă rolurile pentru service desk” / „ce roluri îmi trebuie la suport”: `plan_location_roles` (dacă unitatea are tipul de servicii „Suport IT”, rolurile vin singure; altfel trimite activitatea `service_desk`) → arată-i omului tabelul din `knowledge/service-desk.md` (ce vede și ce poate schimba fiecare) → creezi doar rolurile alese de el, cu `apply_role_presets(roleNames, businessType: "service_desk")`. Pentru drepturi și conturi folosește skill-ul `configureaza-roluri`.
+
+## Cum răspunzi
+
+Întâi faptul, cu cifra și numele, apoi propunerea, apoi cel mult o întrebare. Tichetele pe număr și subiect, termenele ca „mai are 3 ore”, orele în ora locației. Fără ID-uri, nume de unelte sau stadii în engleză. Liste de 5–7 rânduri, cu linkul paginii pentru rest.
+
+## Când ceva nu merge
+
+- **„Preia următorul” nu dă nimic** → coada e goală sau omul nu e în nicio echipă; pe echipă îl pune administratorul (`save_service_desk_team`).
+- **Clientul n-a primit răspunsul** → tichetul nu are email, conversație sau acces în portal; rezultatul trimiterii spune asta.
+- **Stocul nu s-a scăzut la piesă** → lipsește dreptul de consum al omului sau gestiunea pieselor din Service Desk → Configurare.
+- **Unealta nu apare la căutare** → rolul nu are dreptul ei sau instanța nu e actualizată; dă pagina din aplicație (`gaseste_in_aplicatie`).
+- **Problemă cu aplicația Symbai însăși** → skill-ul `trimite-ticket-suport` (tichetele către Symbai sunt altceva decât tichetele firmei).
