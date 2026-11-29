@@ -11,18 +11,18 @@ Scop: când userul zice „du-mă la X / unde e Y / vreau să văd Z", el să aj
 
 ## 2. Deschide pagina — două moduri
 
-Alege calea disponibilă (la fel ca la celelalte fluxuri din Chrome — meniu fizic, prezentări, conectare Meta):
+Alege calea disponibilă (la fel ca la celelalte fluxuri din browser — meniu fizic, prezentări, conectare Meta; doctrina în `condu-chrome.md`):
 
-- **(A) Ai extensia Chrome (`claude-in-chrome`) conectată și userul e logat în Symbai** → **deschide TU pagina**: `navigate(link)`. Asta înseamnă „du-mă", nu „uite link". Apoi treci la pasul 3 (confirmă).
-- **(B) Fără extensie** → dă-i **link-ul direct** (poate da click; merge și pe alt device). Spune-i scurt și „din meniu: ...", dacă tool-ul a întors pașii.
+- **(A) Ai browserul asistentului Symbai (`symbai-browser`)** — calea implicită → **deschide TU pagina**: `navigate(link)`. Fereastra apare pe ecranul omului (fără să-i ia focusul), deci asta înseamnă „du-mă", nu „uite link". Dacă ajunge pe `/login`, omul se loghează o dată în acea fereastră (vezi `condu-chrome.md`, regula h). Apoi treci la pasul 3 (confirmă).
+- **(B) Fără browserul asistentului** → dă-i **link-ul direct** (poate da click; merge și pe alt device). Spune-i scurt și „din meniu: ...", dacă tool-ul a întors pașii. Extensia Chrome o folosești doar dacă omul o cere anume.
 
-Link-ul rămâne mereu util ca rezervă — chiar dacă deschizi tu pagina, e bine să-l ai la îndemână.
+Link-ul rămâne mereu util — chiar dacă deschizi tu pagina, dă-i-l și lui, pentru browserul lui.
 
 ## 3. Confirmă (când ai deschis tu pagina)
 
-**Întâi lasă pagina să se încarce.** Symbai e SPA — după `navigate()` durează 2-4 secunde până se montează. Dacă citești/dai screenshot/interacționezi imediat, prinzi overlay-ul „Se încarcă..." sau o pagină pe jumătate goală și raportezi greșit. Așteaptă scurt sau re-citește; **nu confirma și nu acționa cât timp vezi „Se încarcă..."** (inclusiv click/tastare în câmpuri — se înregistrează abia după ce pagina e gata). Ruta `/` poate redirecta pe pagina de start a contului (des `/operations`) — nu e bug.
+**Întâi lasă pagina să se încarce.** Symbai e SPA — după `navigate()` durează 2-4 secunde până se montează (`wait gone="Se încarcă"`). Dacă citești/dai screenshot/interacționezi imediat, prinzi overlay-ul „Se încarcă..." sau o pagină pe jumătate goală și raportezi greșit. Așteaptă scurt sau re-citește; **nu confirma și nu acționa cât timp vezi „Se încarcă..."** (inclusiv click/tastare în câmpuri — se înregistrează abia după ce pagina e gata). Ruta `/` poate redirecta pe pagina de start a contului (des `/operations`) — nu e bug.
 
-După ce s-a încărcat, **citește pagina** (`read_page` / `get_page_text` — NU pixeli/screenshot doar pentru asta) și verifică că s-a încărcat ruta cerută:
+După ce s-a încărcat, **citește pagina** (`snapshot` / `text` — NU pixeli/screenshot doar pentru asta) și verifică că s-a încărcat ruta cerută:
 - dacă titlul/conținutul corespunde → „Te-am dus pe **X**, vezi pe ecran...".
 - dacă pagina e goală sau a sărit pe altă rută (login/permisiuni) → **NU raporta succes orb**. Spune-i: „Pagina X pare ascunsă pentru rolul/contul tău (sau modulul nu e activ)" — vezi `00-overview.md` despre vizibilitate.
 
@@ -46,8 +46,8 @@ Când userul zice „treci pe locația din centru / vezi datele de la cealaltă 
 
 1. **Află id-urile**: `list_brands` → brandId-ul țintă; `list_locations` → locationId-ul țintă. (Dacă userul nu spune clar care unitate și are mai multe, întreabă-l ÎNTÂI care — oferă-i lista.)
 2. **Comută** — în ordinea fiabilității:
-   - **(recomandat) Dropdown-ul de unitate prin Chrome.** În capul paginii (bara laterală, sus) e selectorul „Brand — Locație" (`data-testid="select-global-unit"`). Cu extensia: `read_page`/snapshot ca să-l găsești → click pe el → click pe perechea brand+locație dorită. Asta fixează alegerea ferm (o salvează ca preferință) și e cea mai sigură metodă.
-   - **(rapid) URL cu `?unit=brandId-locationId`.** Deschizi prin Chrome pagina curentă (sau orice rută) cu parametrul, ex. `…/analytics?unit=5-10`. ⚠ **Gotcha**: la încărcare, preferința salvată în cont poate suprascrie parametrul din URL dacă userul n-a mai apăsat nimic — dacă pagina „sare înapoi" pe unitatea veche, NU e bug: folosește dropdown-ul (click), care fixează alegerea.
+   - **(recomandat) Dropdown-ul de unitate în browserul asistentului.** În capul paginii (bara laterală, sus) e selectorul „Brand — Locație" (`data-testid="select-global-unit"`). `click selector=[data-testid="select-global-unit"]` (sau `snapshot` ca să-l găsești) → `click` pe perechea brand+locație dorită. Asta fixează alegerea ferm (o salvează ca preferință) și e cea mai sigură metodă.
+   - **(rapid) URL cu `?unit=brandId-locationId`.** Deschizi cu `navigate` pagina curentă (sau orice rută) cu parametrul, ex. `…/analytics?unit=5-10`. ⚠ **Gotcha**: la încărcare, preferința salvată în cont poate suprascrie parametrul din URL dacă userul n-a mai apăsat nimic — dacă pagina „sare înapoi" pe unitatea veche, NU e bug: folosește dropdown-ul (click), care fixează alegerea.
 3. Distinge: **`/settings?tab=brands`** = administrarea locațiilor/brandurilor (creezi/editezi unități) — **NU** e comutarea unității curente.
 
 Notă: un link pe care i-l dai userului deschide pagina pe **unitatea curentă** din browserul lui. Dacă vrea altă unitate, comută întâi (mai sus).

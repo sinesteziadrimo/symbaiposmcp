@@ -148,7 +148,7 @@ Important de înțeles ca să-i explici userului — comanda QR NU ajunge la cin
 
 ## Fluxuri pas-cu-pas
 
-1. **Schimbi aspectul** („pune portalul pe verde, font Poppins, butoane rotunjite"): `get_portal_config` → `configure_portal_appearance(brandId, primaryColor:"#059669", fontFamily:"Poppins", borderRadius:"rounded")` → deschizi portalul în Chrome, screenshot, arăți userului.
+1. **Schimbi aspectul** („pune portalul pe verde, font Poppins, butoane rotunjite"): `get_portal_config` → `configure_portal_appearance(brandId, primaryColor:"#059669", fontFamily:"Poppins", borderRadius:"rounded")` → deschizi portalul în browserul asistentului, screenshot, arăți userului.
 2. **Pornești/oprești un modul**: `configure_portal_features(brandId, reservations:true, games:true, orders:false)`. Modul fără date = client vede gol; populează-l.
 3. **Schimbi textele**: `configure_portal_texts(brandId, welcomeTitle:"Bun venit!", exploreButton:"Vezi Meniul")`.
 4. **Ascunzi/redenumești un tab**: `configure_portal_display(brandId, tabs:{events:false}, tabLabels:{menu:"Meniul Nostru"})`.

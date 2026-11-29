@@ -1,6 +1,6 @@
 ---
 name: gaseste-pagina
-description: Du userul pe pagina dorită — afli ruta (cheat-sheet/tool), o deschizi prin extensia Chrome dacă e conectată (altfel dai link), confirmi; la ambiguitate întrebi o dată. La „du-mă la X", „deschide-mi Y", „unde văd rapoartele", „dă-mi link la setări imprimante", „treci pe locația din centru".
+description: Du userul pe pagina dorită — afli ruta (cheat-sheet/tool), o deschizi în browserul asistentului Symbai (altfel dai link), confirmi; la ambiguitate întrebi o dată. La „du-mă la X", „deschide-mi Y", „unde văd rapoartele", „dă-mi link la setări imprimante", „treci pe locația din centru".
 ---
 
 # Du userul pe pagină (rapid) — sau dă link
@@ -28,25 +28,25 @@ Când userul vrea să **ajungă** undeva sau întreabă **unde** e ceva: bucla e
 
 ## 3. Deschide pagina — două căi
 
-- **(A) Ai extensia Chrome (`claude-in-chrome`) + user logat** → **deschide TU pagina**: `navigate(link)`. Asta e „du-mă", nu „uite link". `navigate` e tool al extensiei Chrome (`mcp__Claude_in_Chrome__navigate`), NU al serverului symbai — nu-l căuta în lista de tool-uri symbai.
-- **(B) Fără extensie** → dă-i **link-ul direct** (+ „din meniu: ..." dacă tool-ul a dat pașii). Merge și pe alt device.
+- **(A) Ai browserul asistentului Symbai (`symbai-browser`)** — calea implicită → **deschide TU pagina**: `navigate(link)`. Fereastra apare pe ecranul omului, deci e „du-mă", nu „uite link". `navigate` e tool al serverului `symbai-browser` (`mcp__symbai-browser__navigate`), NU al serverului symbai — nu-l căuta în lista de tool-uri symbai. Ajunge pe `/login`? Omul se loghează o dată în acea fereastră (`knowledge/condu-chrome.md`, regula h). Dă-i și linkul, pentru browserul lui.
+- **(B) Fără browserul asistentului** → dă-i **link-ul direct** (+ „din meniu: ..." dacă tool-ul a dat pașii). Merge și pe alt device. Extensia Chrome doar dacă omul o cere anume.
 
 ## 4. Confirmă (când ai deschis tu)
 
-**Întâi AȘTEAPTĂ încărcarea.** Symbai e o aplicație SPA — după `navigate()` pagina se montează în 2-4 secunde. Dacă citești/faci screenshot imediat, prinzi un overlay „Se încarcă..." (spinner) sau o pagină pe jumătate goală și raportezi greșit. Așteaptă scurt (sau re-citește/reîncarcă) și **nu confirma, nu interacționa și nu raporta cât timp vezi „Se încarcă..."**. La fel pentru click/tastare în pagină (ex. căsuța de căutare): se înregistrează doar după ce pagina e gata.
+**Întâi AȘTEAPTĂ încărcarea.** Symbai e o aplicație SPA — după `navigate()` pagina se montează în 2-4 secunde (`wait gone="Se încarcă"`). Dacă citești/faci screenshot imediat, prinzi un overlay „Se încarcă..." (spinner) sau o pagină pe jumătate goală și raportezi greșit. Așteaptă scurt (sau re-citește/reîncarcă) și **nu confirma, nu interacționa și nu raporta cât timp vezi „Se încarcă..."**. La fel pentru click/tastare în pagină (ex. căsuța de căutare): se înregistrează doar după ce pagina e gata.
 
-După ce s-a încărcat, **citește pagina** (`read_page` / `get_page_text` — tot tool-uri ale extensiei Chrome, `mcp__Claude_in_Chrome__*`, NU ale serverului symbai; nu screenshot doar pentru asta) și verifică ruta:
+După ce s-a încărcat, **citește pagina** (`snapshot` / `text` — tool-uri ale browserului asistentului, `mcp__symbai-browser__*`, NU ale serverului symbai; nu screenshot doar pentru asta) și verifică ruta:
 - corespunde → „Te-am dus pe **X**, vezi pe ecran...".
 - pagină goală / a sărit pe login sau altă rută → **nu raporta succes orb**: „Pagina X pare ascunsă pentru rolul/contul tău sau modulul nu e activ".
 - **`/` poate redirecta** pe pagina de start a contului (des `/operations`), în funcție de rol — nu e bug.
 
 ## Schimbarea unității (locație / brand) — NU e o pagină
 
-„Treci pe locația din centru / vezi datele de la cealaltă locație / schimbă pe brandul X" = comutarea **unității active** (stare de browser, afectează tot). **Nu o căuta cu `gaseste_in_aplicatie`** și nu se face prin MCP. Rețeta completă (id-uri din `list_brands`/`list_locations` → dropdown prin Chrome, recomandat, sau URL `?unit=brandId-locationId`) e în `knowledge/navigare.md`, secțiunea „Schimbarea unității active".
+„Treci pe locația din centru / vezi datele de la cealaltă locație / schimbă pe brandul X" = comutarea **unității active** (stare de browser, afectează tot). **Nu o căuta cu `gaseste_in_aplicatie`** și nu se face prin MCP. Rețeta completă (id-uri din `list_brands`/`list_locations` → dropdown în browserul asistentului, recomandat, sau URL `?unit=brandId-locationId`) e în `knowledge/navigare.md`, secțiunea „Schimbarea unității active".
 
 ## Exemple
 
-- „du-mă la rapoarte" → cheat-sheet → `/analytics` → (Chrome) `navigate`, confirmi „te-am dus pe Rapoarte".
+- „du-mă la rapoarte" → cheat-sheet → `/analytics` → `navigate` în browserul asistentului, confirmi „te-am dus pe Rapoarte".
 - „unde schimb prețul la un produs?" → cheat-sheet `/menu?tab=pricing` → deschizi / dai link.
 - „deschide-mi setările de imprimantă" → `gaseste_in_aplicatie(intrebare: "imprimante")` → `/settings?tab=printers` → deschizi.
 - „comenzile" (client cu livrări) → întrebi „din sală sau livrările din apps?" → apoi deschizi pagina aleasă.
@@ -58,4 +58,4 @@ După ce s-a încărcat, **citește pagina** (`read_page` / `get_page_text` — 
 - Link-ul rămâne fallback util chiar dacă deschizi tu pagina.
 - Dacă tool-ul nu găsește nimic, întreabă ce vrea să **facă** acolo (intenția) și reîncearcă cu alt termen; dacă tot nu apare, ține de permisiuni/modul (vezi `00-overview.md`).
 - Pentru „ce face pagina asta / ce înseamnă", după ce ajungi acolo, completează din `knowledge/` (modulul potrivit; harta exhaustivă în `harta-aplicatiei.md`).
-- Nu cere niciodată parole — login-ul în Symbai îl face userul în browserul lui.
+- Nu cere și nu introduce niciodată parole — login-ul în Symbai îl face userul, o dată, în fereastra browserului asistentului (sau în browserul lui, pentru link).

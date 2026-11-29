@@ -112,7 +112,7 @@ Citește [ghidul comun pentru asistenți](../../knowledge/planificare-asistenti.
 ## Legături
 - **Preluarea unei comenzi primite de la client** (PDF, EDI, WhatsApp, poză, text) → skill-ul `preia-comanda-client` + `knowledge/preluare-comenzi-clienti.md`.
 - Concepte complete + clienți/catalog/reguli + fluxuri + capcane + FAQ → `knowledge/b2b-comenzi-wholesale.md`.
-- Cum conduci Chrome (deep-link, screenshot = livrabil, click pe element doar la nevoie, unitatea activă, fallback fără extensie) → `knowledge/condu-chrome.md`.
+- Cum conduci Chrome (deep-link, screenshot = livrabil, click pe element doar la nevoie, unitatea activă, fallback fără browserul asistentului) → `knowledge/condu-chrome.md`.
 - Rute exacte + sub-tab-uri `?tab=` → `gaseste_in_aplicatie(termen)` / `knowledge/navigare-rapida.md` (skill `gaseste-pagina`).
 - Producția pe larg (loturi, operații, MPS/MRP, fabrică) → skill-ul `productie-flux` + `knowledge/productie-fabrica.md`. Comenzi de la FURNIZORI (aprovizionare) → skill-ul `comanda-furnizor`. Facturare fiscală pe larg → skill-ul `rapoarte-preturi` / knowledge `finante-facturare-contabilitate.md`.
 - Ceva ce nu se poate prin conexiune → ghidează în app + `trimite_ticket_symbai` (sugestie).

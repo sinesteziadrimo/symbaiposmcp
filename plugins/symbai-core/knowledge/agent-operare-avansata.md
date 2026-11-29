@@ -36,9 +36,9 @@ Gandeste ca o echipa mica:
 - **Investigatii**: citește timeline/audit prin `jurnal_activitate` pentru un caz punctual sau SQL read-only pentru corelări/seturi. Acțiunile fără unitate (apeluri MCP, asistenți, reprocesări) apar și cu un brand cerut; cele ale echipei Symbai au „[suport Symbai]” în detalii. Alege direct calea care răspunde complet cu mai puține citiri, în drepturile conexiunii. Răspunsul trebuie să distingă dovezile de ipoteze.
 - **Lucrari mari**: imparte in checkpoint-uri verificabile si pastreaza progres local cand skill-ul o cere (ex. onboarding/import).
 
-## Cand folosesti Chrome
+## Cand folosesti browserul asistentului
 
-Chrome este pentru vizual, wizard-uri si actiuni fara API. Inainte de click:
+Browserul asistentului (`symbai-browser`) este pentru vizual, wizard-uri si actiuni fara API. Inainte de click:
 - cauta ruta cu `gaseste_in_aplicatie` sau knowledge de navigare;
 - foloseste deep-link-uri stabile (`?tab=...`) cand exista;
 - citeste pagina dupa navigare;

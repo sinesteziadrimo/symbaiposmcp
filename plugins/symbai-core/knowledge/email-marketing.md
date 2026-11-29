@@ -37,7 +37,7 @@ Claude Code trebuie sa lucreze MCP-first: citeste datele reale, face drafturi, r
 4. **Scor continut** — `check_email_campaign_deliverability` inainte de test-send. Corecteaza subiecte agresive, HTML prea mare, CTA lipsa, personalizare slaba, linkuri dubioase.
 5. **Plan livrabilitate** — `analyze_email_deliverability_plan`. Arata utilizatorului readiness-ul, riscurile Gmail/Yahoo bulk, igiena listei, warm-up pe zile si cap-ul pe ora.
 6. **Plan ore individuale** — `analyze_email_send_time_plan`. Arata heatmap/sloturi recomandate, exemple de destinatari si fallback-ul folosit. Pentru broadcast mic poti folosi o ora fixa; pentru marketing real foloseste predictive.
-7. **Test** — `send_test_email_campaign` catre o adresa a utilizatorului si, daca e nevoie, deschide pagina in Chrome ca sa vada vizual.
+7. **Test** — `send_test_email_campaign` catre o adresa a utilizatorului si, daca e nevoie, deschide pagina in browserul asistentului ca sa vada vizual.
 8. **Confirmare explicita** — spune clar: numele campaniei, audienta exacta, ritmul de trimitere, fereastra de ore, riscurile si faptul ca este trimitere reala.
 9. **Send** — prefera `send_email_campaign_predictive({ campaignId, confirm:true, ... })`. Foloseste `send_email_campaign` doar daca utilizatorul cere explicit trimitere imediata/fixa si riscul este acceptabil. Pentru o data viitoare foloseste `schedule_email_campaign`; predictive se aplica daca este activ pe campanie.
 10. **Dupa trimitere** — `get_email_campaign_analytics`, `get_email_analytics_breakdowns`, `get_email_ab_test_report`, `get_email_conversion_attribution`. Daca nu apar conversii dar exista clickuri, ruleaza `reconcile_email_conversions`.

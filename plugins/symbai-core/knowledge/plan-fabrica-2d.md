@@ -57,7 +57,7 @@ Un owner de fabrică vrea să „vadă" hala: unde stă fiecare utilaj, unde luc
 - „Ce e stocat în zona X?" / „cât stoc are magazia?" → se vede pe obiectul respectiv (stoc real / agregat).
 - „Ce urmează să intre/iasă din magazie?" → `/factory-explorer`, click pe magazie/zonă de depozitare: panoul arată stoc acum, mișcări azi, intrări așteptate din comenzi furnizor și ieșiri/documente de stoc nepostate. Pentru cifre finale verifică și prin tool-urile de stoc/aprovizionare.
 - „Unde se face produsul X?" → `/factory-explorer`, caută produsul sau intră dintr-un panou de zonă/utilaj/stoc: vezi zonele, utilajele, stocul pe magazii/zone și mișcările recente.
-- „Printează etichete QR pentru rafturi/zone." → verifică întâi gestiunile și zonele (`list_warehouses_full`, `list_storage_zones_full`, `get_stock_levels`), apoi deschide `/factory-floor-plan`, selectează magazia/zona, folosește **Vezi depozitul** → **Etichete QR**. Dacă userul are nevoie de dovadă vizuală sau print, folosește extensia Chrome (dacă e conectată) pe sesiunea lui logată și arată screenshot cu etichetele sau pagina `/scan/zone/:id`.
+- „Printează etichete QR pentru rafturi/zone." → verifică întâi gestiunile și zonele (`list_warehouses_full`, `list_storage_zones_full`, `get_stock_levels`), apoi deschide `/factory-floor-plan`, selectează magazia/zona, folosește **Vezi depozitul** → **Etichete QR**. Dacă userul are nevoie de dovadă vizuală sau print, folosește browserul asistentului (cu omul logat o dată în Symbai în fereastra lui) și arată screenshot cu etichetele sau pagina `/scan/zone/:id`.
 - „Pe ce lucrează cuptorul?" → echipamentul arată fluxurile care îl folosesc + operațiile de azi.
 - „Vreau două etaje." → planul suportă nivele; pui fiecare obiect pe nivelul lui.
 

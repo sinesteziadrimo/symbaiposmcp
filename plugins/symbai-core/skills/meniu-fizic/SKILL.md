@@ -57,7 +57,7 @@ Dacă lipsesc date esențiale, continuă restul designului și pune o singură �
 
 ## Vezi, corectează, livrează
 
-1. Deschide `designerLink` întors de tool (include `config` și `agentReview=1`) într-un browser autentificat al gazdei, inclusiv browserul disponibil în Codex. Nu depinde de o extensie Chrome anume. Confirmă meniul/designul în interfață. Editorul face repaginarea și pregătește automat imaginile; nu naviga manual prin zeci de pagini.
+1. Deschide `designerLink` întors de tool (include `config` și `agentReview=1`) în browserul asistentului Symbai (`symbai-browser`), cu omul logat o dată în Symbai în fereastra lui; browserul din Codex doar dacă omul îl cere. Confirmă meniul/designul în interfață. Editorul face repaginarea și pregătește automat imaginile; nu naviga manual prin zeci de pagini.
 2. `inspect_physical_menu_pages` întoarce imagini MCP. Inspectează fiecare planșă și continuă cu `nextPageStart` până la final. Pentru alergeni, texte mici și decupaje cere `detail:'page'`, de regulă o pagină odată. `complete:false` înseamnă că pregătirea nu s-a încheiat.
 3. Verifică margini, cotor, coloane, titluri fără produse sub ele, suprapuneri, text tăiat, fotografii lipsă/pixelate, prețuri, gramaje, numerotare, anexe și QR. Corectează prin MCP, redeschide linkul și inspectează versiunea nouă. Un snapshot expirat sau vechi nu este dovadă.
 4. Repetă auditul datelor și inspecția până la rezolvarea problemelor remediabile. O pagină goală adăugată automat pentru multiplu de patru trebuie judecată ca parte a compoziției, nu ignorată.

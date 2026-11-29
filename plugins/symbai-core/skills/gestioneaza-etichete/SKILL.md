@@ -47,13 +47,13 @@ Pentru filtre de meniu/portal/campanii: „Recomandat", „Nou", „Vegan", „P
 4. **Ștergerea tagului**: `delete_tag(tagId, confirm)` șterge tagul cu TOATE dependențele (asignări, reguli de rutare, rute către imprimante) — ireversibil; dacă tagul are rutare activă, fără `confirm:true` primești doar avertismentul. Cere acordul explicit al omului. Pentru „scoate tagul de pe produse” nu e nevoie de ștergere: `bulk_remove_tag`.
 5. **Redenumire / reculoare**: `update_tag(tagId, name?, color?, description?)` — singura cale (NU `create_tag`, care nu suprascrie).
 
-## Arată-i utilizatorului ce faci (extensia Chrome)
+## Arată-i utilizatorului ce faci (browserul asistentului)
 
-Clientul nu vede codul — vede aplicația. Dacă extensia Chrome e conectată, DESCHIDE pagina de etichete ca să vadă rezultatul:
+Clientul nu vede codul — vede aplicația. Cu browserul asistentului, DESCHIDE pagina de etichete ca să vadă rezultatul:
 1. `gaseste_in_aplicatie("pagina de etichete produse")` → ruta (de regulă `/ai-tags`).
-2. `navigate(<link>)` în tab-ul sesiunii (creează-l cu `tabs_context_mcp{createIfEmpty:true}` o singură dată).
+2. `navigate(<link>)` în browserul asistentului (la prima folosire creează singur fereastra conversației).
 3. După o scriere, re-`navigate` (refresh) și confirmă vizual cu `find("eticheta X")` — datele apar în UI doar după refresh.
-Fără extensie → dă-i link-ul și spune-i ce să vadă.
+Fără browserul asistentului → dă-i link-ul și spune-i ce să vadă.
 
 ## Verifică prin CITIRE (nu prin UI, nu cu get_product_details)
 

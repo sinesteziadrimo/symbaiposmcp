@@ -1,6 +1,6 @@
 # Onboarding 02b — Import asistat prin pagină (retras)
 
-Pagina de import din fișier (`/data-import`, `/ai-bulk-import`, pasul 2 din onboarding) și „Meniu din PDF” (`/menu/import-pdf`) **au fost retrase pe 25.09.2026**. Nu mai există pagină de condus cu Chrome și nici sesiune de import cu întrebări.
+Pagina de import din fișier (`/data-import`, `/ai-bulk-import`, pasul 2 din onboarding) și „Meniu din PDF” (`/menu/import-pdf`) **au fost retrase pe 25.09.2026**. Nu mai există pagină de condus în browser și nici sesiune de import cu întrebări.
 
 ## Ce folosești acum
 

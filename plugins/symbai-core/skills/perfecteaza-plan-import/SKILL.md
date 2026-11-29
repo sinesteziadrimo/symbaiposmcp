@@ -68,7 +68,7 @@ Pentru fiecare echipament de pus, găsește-i markerul pe imagine:
 - **Idempotent**: dacă rulezi din nou, NU dubla obiectele — verifică întâi cu `get_factory_plan` ce e deja plasat (pe poziții bune) și mută/lasă, nu re-crea.
 - **Coordonate în cm reali**, raportate la scara fundalului (`bgWidthCm`). Nu pune în px.
 - **Respectă autorizarea existentă** pentru corectările cerute; cere acord separat pentru ștergeri sau schimbări care depășesc cererea.
-- Lucrezi **MCP-first**; la final îi arăți rezultatul în aplicație (deschizi pagina prin extensia Chrome dacă e conectată).
+- Lucrezi **MCP-first**; la final îi arăți rezultatul în aplicație (deschizi pagina în browserul asistentului Symbai).
 - Realist: pe planuri foarte dense, fă-o **iterativ** — pune un grup, verifică, corectează. Mai bine câteva corecte decât toate greșite.
 
 ## Vezi și

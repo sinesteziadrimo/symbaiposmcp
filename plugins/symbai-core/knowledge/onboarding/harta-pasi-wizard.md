@@ -10,7 +10,7 @@
 4. **Ghidează** partea UI-only (coloana „UI-only") — dă link cu `gaseste_in_aplicatie`, nu-l scoate inutil din pas.
 5. **Verifică prin citire** după orice scriere (`list_*`/`get_config_status`), nu prin interfață (cache).
 
-**Regula de aur a acestei faze: MCP-direct e default-ul.** Extensia Chrome / pagina o folosești DOAR unde MCP chiar nu poate: **upload de fișiere la import, instalarea PC-ului, designere vizuale (sală, website, meniu fizic), OAuth (Viva/Meta/ANAF), generare/print QR**. În rest, faci direct prin conexiune și-i spui userului „gata, ți-am făcut eu X — dă refresh să vezi".
+**Regula de aur a acestei faze: MCP-direct e default-ul.** Browserul asistentului / pagina o folosești DOAR unde MCP chiar nu poate: **upload de fișiere la import, instalarea PC-ului, designere vizuale (sală, website, meniu fizic), OAuth (Viva/Meta/ANAF), generare/print QR**. În rest, faci direct prin conexiune și-i spui userului „gata, ți-am făcut eu X — dă refresh să vezi".
 
 ## Harta pașilor (numerotare tipică — match pe titlu, nu pe număr)
 
@@ -43,7 +43,7 @@
 | 25 | **Website** (builder + SEO) | citire: `browse_brand_media`, `list_menus`, `list_websites` (meniul se sincronizează automat) | Website Builder din `/ecommerce/websites`: template, pagini, domeniu, SEO, SSL; skill `construieste-website` | 12 |
 | 26 | **Portal clienți** | `configure_portal_general/appearance/texts/features/menu_config/display`, `get_portal_config` | aranjare vizuală butoane, loyalty (puncte), gamificație | 12 |
 | 27 | **Portal chat** (chatbot clienți) | — | agenții de chat pentru clienți (`/portal-chat-agents`) au fost retrași (25.09.2026); vezi skill `creeaza-agent-client` | 12 |
-| 28 | **Meniu fizic** (tipăribil) | **manipulezi config-ul integral**: citești cu `execute_sql_query` (config din `menu_display_configs`), rescrii cu `update_menu_display_config` (REPLACE) — poze, fonturi, fundal, mutare produse, freeform, umplere goluri; + finalizezi produsele cu `update_menu_item`. Skill: `meniu-fizic` (+ `meniu-fizic-design.md`/`-pricing.md`) | aplicarea TEMEI (eroi/decor/repaginare — le face motorul de teme doar din aplicație) + export PDF se fac în app; verificare vizuală prin Chrome | 12 |
+| 28 | **Meniu fizic** (tipăribil) | **manipulezi config-ul integral**: citești cu `execute_sql_query` (config din `menu_display_configs`), rescrii cu `update_menu_display_config` (REPLACE) — poze, fonturi, fundal, mutare produse, freeform, umplere goluri; + finalizezi produsele cu `update_menu_item`. Skill: `meniu-fizic` (+ `meniu-fizic-design.md`/`-pricing.md`) | aplicarea TEMEI (eroi/decor/repaginare — le face motorul de teme doar din aplicație) + export PDF se fac în app; verificare vizuală prin browserul asistentului | 12 |
 | 29 | **Platforme & dispozitive** | `create_menu_display_config`/`update_menu_display_config` (afișaj per device) | editor layout per platformă (Waiter/Bar/Kiosk/KDS), test pe device-ul fizic | 12 |
 
 ## Două categorii de pași — adaptează-ți rolul

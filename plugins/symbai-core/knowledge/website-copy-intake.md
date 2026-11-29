@@ -55,7 +55,7 @@ Capcane reale intalnite la clonarea site-urilor construite pe CMS-uri moderne (e
 - **Tabele de pret** (`PriceSection.priceItems[]`) → componenta `pricing`. **Liste „scroll list"** (`ScrollListSection`): itemele in `boxes[].boxCards[]`, poza de sectiune in `backgroundImage`. **`ProductsList`** ca sectiune de pagina → imaginea de `menu`.
 - **Navbar = meniul REAL** al sursei (itemi de top + dropdown-uri + href-uri), reconstruit 1:1 cu `update_website_navigation items[]` (`children[]` = dropdown). Nu lasa lista auto „o intrare per pagina". Ascunde butonul CTA din dreapta daca originalul n-are: `navbarSettings:{ctaButton:{visible:false}}`. Daca originalul are sidebar stanga, foloseste `navbarSettings:{style:"sidebar-left", sidebarBg, sidebarTextColor, socialLinks:[...]}`; nu construi sidebar-ul ca bloc custom separat.
 - **NU activa „extra"-uri decorative implicite** pe care sursa nu le are: blog `showSidebar`/newsletter, badge „Popular"/„Recomandat", toggle de facturare, „featured hero". Un element IN PLUS strica fidelitatea la fel ca unul lipsa.
-- **Fiecare ruta randeaza continutul EI** (acasa ≠ meniu; `/blog` = listarea blogului). Fallback tacut la home = pagina LIPSA. Verifica prin `list_websites` (pagina exista) + `preview_public_page(path, device)` + **vizual in Chrome** langa original; re-importa dupa ORICE fix de mapare inainte de re-verificare.
+- **Fiecare ruta randeaza continutul EI** (acasa ≠ meniu; `/blog` = listarea blogului). Fallback tacut la home = pagina LIPSA. Verifica prin `list_websites` (pagina exista) + `preview_public_page(path, device)` + **vizual in browserul asistentului** langa original; re-importa dupa ORICE fix de mapare inainte de re-verificare.
 
 ## Mapari native pentru pattern-uri frecvente
 

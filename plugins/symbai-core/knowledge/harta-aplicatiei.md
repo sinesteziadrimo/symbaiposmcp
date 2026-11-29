@@ -1,6 +1,6 @@
 # Harta aplicației Symbai — toate paginile
 
-> Index exhaustiv generat din registrul de navigare al aplicației (aceeași sursă pe care o citește tool-ul `gaseste_in_aplicatie`). Descrierile sunt verificate contra paginilor reale (2026-06-14). Folosește harta pentru ORIENTARE și EXPLICAȚII (ce face fiecare pagină); pentru cele mai cerute pagini la du-mă la X e mai rapid `navigare-rapida.md`. Cum DESCHIZI efectiv pagina prin extensia Chrome și cum SCHIMBI unitatea: `navigare.md`. Intrările Tab au URL-ul complet `?tab=` între paranteze.
+> Index exhaustiv generat din registrul de navigare al aplicației (aceeași sursă pe care o citește tool-ul `gaseste_in_aplicatie`). Descrierile sunt verificate contra paginilor reale (2026-06-14). Folosește harta pentru ORIENTARE și EXPLICAȚII (ce face fiecare pagină); pentru cele mai cerute pagini la du-mă la X e mai rapid `navigare-rapida.md`. Cum DESCHIZI efectiv pagina în browserul asistentului și cum SCHIMBI unitatea: `navigare.md`. Intrările Tab au URL-ul complet `?tab=` între paranteze.
 
 ## DASHBOARD & OPERATIUNI
 

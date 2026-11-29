@@ -68,7 +68,7 @@ Afli dacă e client retail sau oaspete hotel → `export_customer_gdpr_data(cust
 
 ## Cele puține cazuri care cer un click
 
-Aproape totul aici merge prin MCP. Apelezi la Chrome activ (`claude-in-chrome`, click pe ELEMENT nu pe pixel — vezi `condu-chrome.md`) doar pentru:
+Aproape totul aici merge prin MCP. Apelezi la browserul asistentului (`symbai-browser`, click pe ELEMENT nu pe pixel — vezi `condu-chrome.md`) doar pentru:
 - **confirmare vizuală după anonimizare/dezactivare** — deschide `/customers` sau `/portal-customers` ca să arăți că profilul nu mai apare ca activ. Nu promite hard delete pentru clienți/conturi portal: aplicația păstrează istoricul financiar fără PII și curăță sesiunile/asignările tranzitorii.
 - editarea fină a unui formular de consimțământ public / setări de colectare care n-au tool dedicat.
 - legarea unui membru de grup la un client din portal când nu cunoști `portalUserId` (îl găsești în pagina clientului).

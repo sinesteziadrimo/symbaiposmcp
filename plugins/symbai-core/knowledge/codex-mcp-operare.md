@@ -49,4 +49,4 @@ Daca accesul a expirat ori a fost revocat, proprietarul il acorda din nou in Hub
 
 ## Browser in Codex
 
-Documentatia veche poate mentiona `Claude_in_Chrome`. In Codex, foloseste browserul disponibil in mediul Codex sau in-app browserul, daca este activ. Daca browserul nu este disponibil, foloseste MCP pentru date si da linkul exact primit de la `gaseste_in_aplicatie`.
+Browserul implicit e browserul asistentului Symbai: uneltele serverului `symbai-browser` (navigate → snapshot → click/type pe ref), puse de Symbai Connect. Documentatia veche care mentioneaza `Claude_in_Chrome` sau extensia Chrome se citeste cu acest browser. Browserul din aplicatia Codex doar daca omul il cere anume. In Symbai intri fara parola: `deschide_in_symbai` → `navigate` → `request_id` din pagina → `autorizeaza_browser_symbai(request_id, assistant: "codex")` — doar pagina „Spatiul asistentului”; paginile obisnuite din Symbai cer ca omul sa se logheze o data in fereastra browserului asistentului. Daca `symbai-browser` lipseste, foloseste MCP pentru date, da linkul exact de la `gaseste_in_aplicatie` si vezi skill-ul `browserul-asistentului`.

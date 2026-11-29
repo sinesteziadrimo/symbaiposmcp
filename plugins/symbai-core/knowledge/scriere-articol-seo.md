@@ -11,7 +11,7 @@ Un articol care rankează ȘI e citat de AI în 2026 = intenție potrivită cu S
 1. **Citește brandul:** `read_brand_memories` (voce, public țintă, stil, competitori), `list_brands`/`list_locations` (oraș, tip business), site-ul/meniul dacă e relevant. Nu presupune tonul — citește-l.
 2. **Clarifică tema (dacă nu e dată exact):** întreabă userul — subiect, **cuvânt-cheie/întrebare țintă**, public (cine caută asta?), obiectiv (trafic / rezervări / autoritate), oraș/zonă (dacă e local). NU începe să scrii pe presupuneri.
 3. **Verifică intenția din SERP** (vezi `keyword-research-2026.md`): e o întrebare informativă (merită articol) sau o căutare cu Map Pack (cere GBP, nu articol)? Dacă e greșit pentru blog, spune-i userului.
-4. **Documentează-te** pentru oraș/țară/subiect: cauți tu pe web (căutare/Chrome) observații + surse reale. Pentru un business local, caută specific („tendințe brunch [oraș] 2026", obiceiuri locale). **Citează sursele**; nu inventa.
+4. **Documentează-te** pentru oraș/țară/subiect: cauți tu pe web (căutare/browserul asistentului) observații + surse reale. Pentru un business local, caută specific („tendințe brunch [oraș] 2026", obiceiuri locale). **Citează sursele**; nu inventa.
 5. **Cere un plan:** creează o ciornă (`create_blog_post` cu titlu + `primaryKeyword`), apoi `get_content_brief(postId)` dacă are un brief salvat; altfel scrii tu planul: structură H2/H3 + competitori SERP + cuvinte LSI + FAQ + word count țintă. Urmează planul.
 
 ## Structura (anatomie)

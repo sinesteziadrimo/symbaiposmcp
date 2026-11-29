@@ -9,7 +9,7 @@ Citește întâi `knowledge/tasks-sarcini.md` (model nou: țintă rol+tură+raio
 
 **Două pagini, NU le confunda:** managerul **construiește** în `/staff` → tab **Sarcini & Liste**; angajatul **vede și bifează** în `/my-tasks`. O listă cu o ȚINTĂ (rol+tură+raion) apare AUTOMAT la cei care sunt azi în tură și se potrivesc — nu mai atribui manual fiecăruia.
 
-**Tool-urile MCP dedicate sunt LIVE** — le apelezi direct: `create_targeted_task_list`/`create_task_list`, `create_targeted_task`/`create_task`/`bulk_create_tasks`, `clone_task_list`, `assign_task`, `complete_task`, `update_task`, `update_task_list`, `get_my_tasks`, `get_task_dashboard`, `list_tasks`, `list_task_lists`, `get_task`. Treci pe interfață (extensia Chrome) DOAR când modulul `personal` (scriere) nu e pe token („permisiune insuficientă”) — vezi activarea la final.
+**Tool-urile MCP dedicate sunt LIVE** — le apelezi direct: `create_targeted_task_list`/`create_task_list`, `create_targeted_task`/`create_task`/`bulk_create_tasks`, `clone_task_list`, `assign_task`, `complete_task`, `update_task`, `update_task_list`, `get_my_tasks`, `get_task_dashboard`, `list_tasks`, `list_task_lists`, `get_task`. Treci pe interfață (browserul asistentului) DOAR când modulul `personal` (scriere) nu e pe token („permisiune insuficientă”) — vezi activarea la final.
 
 ## Regula de aur
 
@@ -59,10 +59,10 @@ Citește întâi `knowledge/tasks-sarcini.md` (model nou: țintă rol+tură+raio
 
 - `get_task_dashboard(brandId, locationId, date)` → per listă: De făcut / În lucru / Gata / Întârziate / total / procent (+ țintă, recurență, culoare). Rezumă userului ce listă rămâne în urmă.
 
-## Fallback pe interfață (Chrome) — DOAR când modulul `personal` (scriere) nu e pe token
+## Fallback pe interfață (browserul asistentului) — DOAR când modulul `personal` (scriere) nu e pe token
 
 Tool-urile MCP de mai sus sunt LIVE; folosește-le mereu întâi. Treci pe interfață DOAR când scrierea e blocată („permisiune insuficientă” — modulul `personal` nu e pe token; vezi activarea la final).
-Click-paths cu extensia Chrome (după ce userul e logat în aplicația lui):
+Click-paths în browserul asistentului (după ce omul s-a logat o dată în Symbai în fereastra lui):
 - **Manager construiește**: navighează la `/staff?tab=tasks` → buton „Listă Nouă” → completezi titlu + țintă (rol/tură/raion/locație) + recurență + oră-limită + dovadă → uită-te la panoul „Cine va vedea asta și când” → „Salvează”. Adaugi sarcini cu „Adaugă sarcină” pe listă.
 - **Șablon**: pe listă → „Salvează ca șablon” / „Pornește din șablon”.
 - **Verifică o sarcină**: pe sarcina bifată cu „de confirmat” → butonul de verificare/sign-off.

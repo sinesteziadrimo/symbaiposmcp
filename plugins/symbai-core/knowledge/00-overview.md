@@ -71,11 +71,11 @@ Flux:
 
 Notă MCP: `list_brands` este intenționat un rezumat slim și ne-secret pentru context rapid. Nu te baza pe el pentru configurări adânci, memorie de brand, CRM/email settings sau credențiale; citește tool-ul dedicat (`read_brand_memories`, `get_config_status`, `comms_get_status`, `get_pnl_config` etc.) când ai nevoie de detalii.
 
-### 2. Arată vizual în Chrome când utilizatorul cere să vadă ceva
+### 2. Arată vizual în browserul asistentului când utilizatorul cere să vadă ceva
 
 Când utilizatorul spune „arată-mi", „du-mă la", „deschide", „vreau să văd în aplicație" sau orice variantă similară:
 1. Folosește `gaseste_in_aplicatie` pentru a obține linkul exact al paginii.
-2. Navighează la acel link în Chrome prin extensia Claude in Chrome (tool-ul de navigare al extensiei), dacă e conectată.
+2. Deschide linkul în browserul asistentului Symbai (`symbai-browser`, unealta `navigate`). Extensia Claude in Chrome doar dacă omul o cere anume.
 3. Fă un screenshot (sau descrie ce e pe ecran) ca să confirmi că pagina s-a deschis.
 
 Nu te limita la a da un link în chat — deschide activ pagina în browser și arată-o.

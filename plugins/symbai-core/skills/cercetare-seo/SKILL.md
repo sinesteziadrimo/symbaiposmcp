@@ -21,8 +21,8 @@ Faci research ca un analist SEO senior: găsești cuvintele potrivite, înțeleg
 | „cum stau la SEO în general" | `get_seo_overview` |
 | „ce cuvinte urmăresc / pe ce poziție sunt" | `list_seo_keywords`, `get_keyword_rankings(id)` |
 | „cine sunt concurenții mei" | `list_seo_competitors`, `suggest_seo_competitors` (din capturile SERP) |
-| „ce fac concurenții / ce acoperă ei" | `list_seo_competitors` (share of voice) + citești tu site-urile și SERP-ul lor (căutare/Chrome), cu linkuri |
-| „cercetează piața/orașul/tendințele" | cercetezi tu pe web (căutare/Chrome), cu surse citate; volumele din `seo_keyword_research` |
+| „ce fac concurenții / ce acoperă ei" | `list_seo_competitors` (share of voice) + citești tu site-urile și SERP-ul lor (căutare/browserul asistentului), cu linkuri |
+| „cercetează piața/orașul/tendințele" | cercetezi tu pe web (căutare/browserul asistentului), cu surse citate; volumele din `seo_keyword_research` |
 | „dă-mi idei de articole" | `get_search_performance` (striking distance) + `seo_keyword_research` + întrebările din SERP; brief-ul îl scrii tu |
 
 ## Fluxul tipic

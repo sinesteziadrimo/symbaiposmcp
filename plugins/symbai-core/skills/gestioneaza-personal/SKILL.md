@@ -88,7 +88,7 @@ Pregătire aranjamente (dacă lipsesc): `create_floor_zone` → `bulk_create_flo
 
 ## (f) Schimbă unitatea (brand/locație)
 
-Selectorul de unitate (sus, valabil pe TOATE paginile, nu doar /staff) filtrează lista de personal și contextul. **Comutarea unității nu se face prin MCP** (e stare de browser) — rețeta canonică (dropdown prin Chrome, recomandat; sau URL `?unit=brandId-locationId`; gotcha userMutated; id-uri din `list_brands`/`list_locations`) e în `knowledge/navigare.md`, secțiunea „Schimbarea unității active". Aici, doar contextul HR: ca să CITEȘTI personalul unei unități fără să comuți, `get_staff_overview(brandId, locationId)`.
+Selectorul de unitate (sus, valabil pe TOATE paginile, nu doar /staff) filtrează lista de personal și contextul. **Comutarea unității nu se face prin MCP** (e stare de browser) — rețeta canonică (dropdown prin browserul asistentului, recomandat; sau URL `?unit=brandId-locationId`; gotcha userMutated; id-uri din `list_brands`/`list_locations`) e în `knowledge/navigare.md`, secțiunea „Schimbarea unității active". Aici, doar contextul HR: ca să CITEȘTI personalul unei unități fără să comuți, `get_staff_overview(brandId, locationId)`.
 
 ## (g) Beneficii de masă pentru personal (mâncare/băutură gratis/redus)
 
@@ -114,9 +114,9 @@ Când managerul cere programul pe categorii, de ex. „ospătarii pe un rând, a
    Apoi îi spui managerului, într-un rând, unde ai salvat-o. Dacă lecția așteaptă aprobarea proprietarului, îi spui și asta. O promisiune fără salvare se pierde la următoarea rulare. Regula generală: [Reguli comune, 10](../../knowledge/monitorizare-whatsapp.md#reguli-comune-pentru-asistenții-care-scriu-oamenilor).
 4. Programul arătat pe grup e cel din Planificator. Dacă lipsește o categorie întreagă (de ex. barul nu are ture), spui asta; nu completezi din presupuneri.
 
-## Click-paths în aplicație (extensia Chrome, când MCP nu acoperă)
+## Click-paths în aplicație (browserul asistentului, când MCP nu acoperă)
 
-După ce userul e logat în aplicația lui:
+După ce omul s-a logat o dată în Symbai în fereastra browserului asistentului:
 - Angajați: `/staff?tab=list` → „Adaugă Angajat" / „Editare" → link-uri parolă/PIN pe fișă.
 - Roluri: `/staff?tab=roles` → „+" rol nou sau „✨" roluri prestabilite; comutatorul „Toate (N)" per categorie.
 - Ture: `/staff` (Planificator Ture) → celulă goală → completezi Angajat/Dată/Ore/Aranjament Sală/**Secțiune Atribuită**/Status → „Salvează și Publică Program".

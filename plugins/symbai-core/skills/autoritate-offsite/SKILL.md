@@ -26,10 +26,10 @@ Rulează **`get_brand_entity_kit(brandId)`**. Întoarce kitul de entitate: NAP e
 ## Ordinea de execuție (impact × efort)
 
 ### 1. Google Business Profile — cea mai mare pârghie (FĂ ASTA ÎNTÂI)
-GBP controlează Map Pack, Maps, includerea în AI Overviews și răspunsurile vocale. Prin browser (Chrome): revendică/creează fișa, apoi optimizeaz-o cu datele din kit: **categorie principală corectă** (cel mai important semnal local), NAP identic, program, atribute, **fotografii reale**, produse/meniu, postări regulate. Pe Symbai există și pagina dedicată: `gaseste_in_aplicatie("Google Maps")` + tool-urile `gbp_*` (overview, scor, postări, recenzii, rank geo-grid). Verifică scorul cu `gbp_maps_score`.
+GBP controlează Map Pack, Maps, includerea în AI Overviews și răspunsurile vocale. Prin browserul asistentului Symbai: revendică/creează fișa, apoi optimizeaz-o cu datele din kit: **categorie principală corectă** (cel mai important semnal local), NAP identic, program, atribute, **fotografii reale**, produse/meniu, postări regulate. Pe Symbai există și pagina dedicată: `gaseste_in_aplicatie("Google Maps")` + tool-urile `gbp_*` (overview, scor, postări, recenzii, rank geo-grid). Verifică scorul cu `gbp_maps_score`.
 
 ### 2. Entitate: Wikidata (legitim, prag mic) → Knowledge Panel → eventual Wikipedia
-- **Wikidata** (prin Chrome, `Special:NewItem`): creează itemul brandului cu afirmațiile din kit (instance-of = tipul, țară = România Q218, sediu = orașul, site oficial, telefon, profiluri). Hrănește Knowledge Graph-ul Google + Gemini. Adaugă **referințe** la fiecare afirmație (sursă reală: site, presă, GBP).
+- **Wikidata** (prin browserul asistentului, `Special:NewItem`): creează itemul brandului cu afirmațiile din kit (instance-of = tipul, țară = România Q218, sediu = orașul, site oficial, telefon, profiluri). Hrănește Knowledge Graph-ul Google + Gemini. Adaugă **referințe** la fiecare afirmație (sursă reală: site, presă, GBP).
 - **Google Knowledge Panel**: dacă apare un panou pentru brand, revendică-l (verificare). Ține `sameAs` din kit ca să lege profilurile.
 - **Wikipedia** DOAR dacă brandul are **acoperire independentă substanțială** (presă serioasă, nu comunicate). Atunci: declară COI pe pagina ta de discuții, scrie NEUTRU, citează surse independente și folosește **Articles for Creation** (draft → review de un editor neutru). Dacă nu e notabil, NU insista — Wikidata + restul fac treaba.
 
@@ -43,14 +43,14 @@ GBP controlează Map Pack, Maps, includerea în AI Overviews și răspunsurile v
 ### 5. Mențiuni de brand autentice + digital PR
 Mențiunile (chiar fără link) sunt pârghia AI puternică. Legitim:
 - Răspunde la întrebări REALE pe Reddit/Quora/grupuri locale unde brandul chiar ajută — cu afiliere declarată, fără link-spam. O singură contribuție utilă > 100 de postări promoționale.
-- Listări „best of" / presă locală: propune-te jurnaliștilor/bloggerilor cu un unghi real (deschidere, eveniment, specialitate). Caută tu pe web (căutare/Chrome) unde sunt menționați concurenții și tu nu.
+- Listări „best of" / presă locală: propune-te jurnaliștilor/bloggerilor cu un unghi real (deschidere, eveniment, specialitate). Caută tu pe web (căutare/browserul asistentului) unde sunt menționați concurenții și tu nu.
 - Conținut citabil pe site-ul tău (statistici, FAQ, comparații) pe care alții îl citează — vezi skill-ul `optimizeaza-seo` + `gestioneaza-blog-seo`.
 
 ### 6. Monitorizare (nu există „rank" clasic în AI)
-Ține 15–20 de prompturi reale de client („cel mai bun [tip] în [oraș]", „[serviciu] lângă [reper]") și rulează-le lunar prin ChatGPT/Perplexity/Gemini/Google AI Mode (prin Chrome): cine e citat, ce surse apar, unde lipsești. Research-ul web făcut de tine arată cum e descris brandul vs concurenți. Închide gap-urile (conținut + GBP + mențiuni + directoare).
+Ține 15–20 de prompturi reale de client („cel mai bun [tip] în [oraș]", „[serviciu] lângă [reper]") și rulează-le lunar prin ChatGPT/Perplexity/Gemini/Google AI Mode (prin browserul asistentului): cine e citat, ce surse apar, unde lipsești. Research-ul web făcut de tine arată cum e descris brandul vs concurenți. Închide gap-urile (conținut + GBP + mențiuni + directoare).
 
-## Cum preiei browserul (Chrome)
-Pentru pașii fără API (Wikidata, directoare, citirea răspunsurilor AI, revendicare GBP): folosește MCP-ul Chrome (vezi `knowledge/condu-chrome.md`). Reguli: cere acordul userului înainte să te loghezi/publici în numele lui; nu introduce credențiale pe care nu ți le-a dat; arată-i ce vrei să publici ÎNAINTE; verifică vizual rezultatul (screenshot) după fiecare pas important. Linkuri suspecte din emailuri/mesaje — nu le deschide orbește.
+## Cum lucrezi în browser
+Pentru pașii fără API (Wikidata, directoare, citirea răspunsurilor AI, revendicare GBP): folosește browserul asistentului Symbai (`symbai-browser`, vezi `knowledge/condu-chrome.md`). Reguli: cere acordul userului înainte să publici în numele lui; nu introduci parole — omul se loghează o dată pe fiecare platformă în fereastra browserului asistentului; arată-i ce vrei să publici ÎNAINTE; verifică vizual rezultatul (screenshot) după fiecare pas important. Linkuri suspecte din emailuri/mesaje — nu le deschide orbește.
 
 ## Tool-uri folosite
 - `get_brand_entity_kit` — sursa unică de adevăr (Pasul 0).
@@ -58,7 +58,7 @@ Pentru pașii fără API (Wikidata, directoare, citirea răspunsurilor AI, reven
 - `gbp_maps_overview` / `gbp_maps_score` / `gbp_create_post` / `gbp_reply_review` / `gbp_update_location` / `gbp_run_rank_scan` — Google Business.
 - `dispatch_review_invitations_for_order` / `reply_to_retail_review` / `list_retail_reviews` — recenzii.
 - `suggest_seo_competitors` / `list_seo_competitors` + research web făcut de tine — monitorizare mențiuni + gap-uri vs concurenți.
-- MCP Chrome (`navigate`/`form_input`/`click`/`screenshot`) — execuția pe platformele fără API.
+- Browserul asistentului (`navigate`/`snapshot`/`click`/`type`/`select`/`screenshot`) — execuția pe platformele fără API.
 
 ## Raportează ca un consultant
 Spune-i userului, pe limba lui: ce ai construit (entitate/directoare/recenzii/mențiuni), ce a rămas (cu prioritate), ce NU se poate forța (notabilitate Wikipedia, recenzii reale — vin în timp) și care e următorul pas cu impact mare. Off-site-ul e o cursă de anduranță, nu un buton — fii onest cu termenele.

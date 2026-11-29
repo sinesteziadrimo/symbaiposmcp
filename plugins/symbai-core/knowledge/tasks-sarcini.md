@@ -91,7 +91,7 @@ Cel mai rapid: deschide panoul **„Cine va vedea asta și când"** pe listă (s
 
 ## Tool-uri MCP pentru sarcini
 
-> **⚠ Notă disponibilitate**: catalogul complet de tool-uri îl vezi la conectare — dacă un tool de mai jos nu apare în listă, instanța ta nu are încă versiunea care îl include și nu poate fi apelat (ce nu e în listă nu merge „pe încercate"). Tool-urile **de bază** `create_task_list` / `create_task` / `bulk_create_tasks` (listă/sarcină SIMPLĂ — titlu, prioritate, responsabil, dată — fără țintă/recurență/dovadă) există de mult. Dacă cele de țintire/dovadă lipsesc, lucrezi pentru modelul complet **prin interfață** (paginile de mai sus, eventual cu extensia Chrome) și citești starea prin tool-urile de citire sau SQL doar-citire.
+> **⚠ Notă disponibilitate**: catalogul complet de tool-uri îl vezi la conectare — dacă un tool de mai jos nu apare în listă, instanța ta nu are încă versiunea care îl include și nu poate fi apelat (ce nu e în listă nu merge „pe încercate"). Tool-urile **de bază** `create_task_list` / `create_task` / `bulk_create_tasks` (listă/sarcină SIMPLĂ — titlu, prioritate, responsabil, dată — fără țintă/recurență/dovadă) există de mult. Dacă cele de țintire/dovadă lipsesc, lucrezi pentru modelul complet **prin interfață** (paginile de mai sus, eventual cu browserul asistentului) și citești starea prin tool-urile de citire sau SQL doar-citire.
 
 Citire:
 - `list_task_lists` — listele de sarcini ale brandului/locației (cu țintă, recurență, culoare).

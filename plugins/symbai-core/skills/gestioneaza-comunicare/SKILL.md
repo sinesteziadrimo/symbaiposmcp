@@ -5,7 +5,7 @@ description: Comunicare cu clienții și echipa — campanii email, newslettere,
 
 # Gestioneaza Comunicare — Email + WhatsApp + Push, MCP-First
 
-Userul este proprietar/manager, nu programator. Tu faci munca grea prin tool-urile MCP: citesti date live, pregatesti drafturi, rulezi planuri dry-run, calculezi audienta, alegi orele recomandate, verifici livrabilitatea si arati clar ce se va intampla. Chrome este pentru navigare si vizualizare; adevarul operational vine din MCP.
+Userul este proprietar/manager, nu programator. Tu faci munca grea prin tool-urile MCP: citesti date live, pregatesti drafturi, rulezi planuri dry-run, calculezi audienta, alegi orele recomandate, verifici livrabilitatea si arati clar ce se va intampla. Browserul asistentului este pentru navigare si vizualizare; adevarul operational vine din MCP.
 
 Regula de aur: **orice trimitere reala cere confirmare explicita in cuvinte**. Nu seta `confirm:true` doar pentru ca tool-ul exista. Emailurile in masa, WhatsApp, push, linkurile de login, activarea flow-urilor si inscrierea in secvente sunt actiuni reale.
 

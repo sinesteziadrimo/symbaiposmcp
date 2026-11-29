@@ -132,7 +132,7 @@ Reparare: verifică tura din Planificator (raion corect + publicată + interval)
 
 ## Schimbarea unității (selectorul brand/locație)
 
-Sus (selectorul de **unitate** = perechea brand + locație, ex. „Restaurantul Exemplu — Sala Principală"; „Toate unitățile" arată tot) — valabil pe TOATE paginile, nu doar /staff. Schimbarea filtrează lista de personal și contextul de planificare. Fiecare angajat își poate salva unitatea preferită (cu care intră implicit data viitoare). **Comutarea unității nu se face prin conexiune (MCP)** — e stare de browser; rețeta canonică (dropdown prin extensia Chrome = recomandat, sau URL `?unit=brandId-locationId`, plus gotcha-ul de reconciliere și obținerea id-urilor) e în `navigare.md`, secțiunea „Schimbarea unității active". Ca să CITEȘTI doar personalul unei unități fără să comuți: `get_staff_overview(brandId, locationId)`.
+Sus (selectorul de **unitate** = perechea brand + locație, ex. „Restaurantul Exemplu — Sala Principală"; „Toate unitățile" arată tot) — valabil pe TOATE paginile, nu doar /staff. Schimbarea filtrează lista de personal și contextul de planificare. Fiecare angajat își poate salva unitatea preferită (cu care intră implicit data viitoare). **Comutarea unității nu se face prin conexiune (MCP)** — e stare de browser; rețeta canonică (dropdown în browserul asistentului = recomandat, sau URL `?unit=brandId-locationId`, plus gotcha-ul de reconciliere și obținerea id-urilor) e în `navigare.md`, secțiunea „Schimbarea unității active". Ca să CITEȘTI doar personalul unei unități fără să comuți: `get_staff_overview(brandId, locationId)`.
 
 ## Tool-uri MCP utile
 

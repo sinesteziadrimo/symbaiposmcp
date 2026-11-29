@@ -43,7 +43,7 @@ Trei lucruri decid dacă un AI te numește:
 
 - `get_brand_entity_kit` — **sursa UNICĂ de adevăr off-site** (NAP, descriere, sameAs, afirmații Wikidata, directoare, goluri). Rulează-l ÎNAINTE de a popula orice platformă, ca totul să fie IDENTIC (consistența = semnalul #1 de entitate). Inima skill-ului `autoritate-offsite`.
 - `get_seo_provider_status` — confirmă că robots/boții AI și sursele de date sunt ok.
-- Research web făcut de tine (căutare/Chrome) — cum e descris brandul/concurenții pe web și ce citează AI-ul; `list_seo_competitors` pentru share of voice.
+- Research web făcut de tine (căutare/browserul asistentului) — cum e descris brandul/concurenții pe web și ce citează AI-ul; `list_seo_competitors` pentru share of voice.
 - `update_brand` / `update_company` — ține NAP-ul și identitatea (socialMedia, googleReviewUrl) canonice la SURSĂ (de aici se construiește entitatea/JSON-LD pe site).
 - Conținut: `create_blog_post`/`update_blog_post` cu FAQ și răspunsuri concise; întrebările FAQ le iei din SERP (People Also Ask) și din `get_content_brief`, dacă articolul are un brief salvat.
 

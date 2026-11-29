@@ -80,7 +80,7 @@ Reguli practice:
 
 ## Pagina din aplicație
 
-`gaseste_in_aplicatie("pagina de etichete produse")` → de regulă `/ai-tags` („Etichete & Alergeni" / agentul „Sym Tag Master"): panou de etichete + chat AI care PROPUNE etichete de rutare, alergeni (Reg. UE 1169) și marketing — utilizatorul Aplică/Refuză fiecare propunere, nimic automat. Tagurile create prin conexiunea ta apar acolo după refresh. Dacă extensia Chrome e conectată, **deschide pagina** (`navigate`) ca utilizatorul să VADĂ etichetele — vezi rețeta din `gestioneaza-etichete`.
+`gaseste_in_aplicatie("pagina de etichete produse")` → de regulă `/ai-tags` („Etichete & Alergeni" / agentul „Sym Tag Master"): panou de etichete + chat AI care PROPUNE etichete de rutare, alergeni (Reg. UE 1169) și marketing — utilizatorul Aplică/Refuză fiecare propunere, nimic automat. Tagurile create prin conexiunea ta apar acolo după refresh. Cu browserul asistentului, **deschide pagina** (`navigate`) ca utilizatorul să VADĂ etichetele — vezi rețeta din `gestioneaza-etichete`.
 
 ## Pentru acces SQL (doar citire)
 

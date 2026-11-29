@@ -13,7 +13,7 @@ description: Conectează contul Meta la Symbai pas cu pas (pagina Facebook, Inst
 
 ## Cum lucrezi cu browserul (alege calea disponibilă)
 
-1. **Ai tool-uri de browser** (extensia Claude in Chrome conectată)? Atunci navighează TU împreună cu utilizatorul: deschide link-urile, citește pagina ca să vezi unde e, ghidează-l click cu click. Utilizatorul face singur login-ul și click-ul final de aprobare.
+1. **Ai tool-uri de browser** (browserul asistentului Symbai, `symbai-browser`)? Atunci navighează TU împreună cu utilizatorul: deschide link-urile, citește pagina ca să vezi unde e, ghidează-l click cu click. Utilizatorul face singur login-ul și click-ul final de aprobare.
 2. **Nu ai browser?** Dă-i utilizatorului link-ul + instrucțiuni numerotate scurte (max 3-4 pași odată). Când se blochează, cere-i un **screenshot lipit în chat** — poți citi imagini și îi spui exact unde să apese.
 
 ## Pasul 0 — diagnostic

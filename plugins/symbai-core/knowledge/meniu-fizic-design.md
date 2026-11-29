@@ -36,7 +36,7 @@ Un meniu complet, făcut cu uneltele vechi, a cerut ~450 de apeluri: zeci de red
 
 Rezolvă tenant → brand → meniu → design cu `list_brands`, `list_menus` și `list_physical_menu_designs`. Folosește selecția deja stabilită. Întreabă numai dacă meniurile candidate au scopuri diferite și intenția rămâne ambiguă. Pentru un design nou alege un nume și folosește `create_physical_menu_design({brandId, menuId, name, fromConfigId?})`; sursa de duplicare trebuie să fie din același meniu.
 
-Deschide `designerLink` din răspuns. Deep-link-ul `/menu/physical?menu=<menuId>&config=<configId>&agentReview=1` identifică meniul și designul și pregătește automat paginile. Folosește browserul autentificat disponibil în Codex/ChatGPT Desktop; o anumită extensie Chrome nu este obligatorie. Verifică selecția reală în interfață. Un design nou gol se populează la prima deschidere.
+Deschide `designerLink` din răspuns. Deep-link-ul `/menu/physical?menu=<menuId>&config=<configId>&agentReview=1` identifică meniul și designul și pregătește automat paginile. Folosește browserul asistentului Symbai (`symbai-browser`), cu omul logat o dată în Symbai în fereastra lui; browserul din Codex/ChatGPT Desktop doar dacă omul îl cere. Verifică selecția reală în interfață. Un design nou gol se populează la prima deschidere.
 
 ## Flux autonom și unelte de finalizare
 
@@ -108,7 +108,7 @@ Fluxul corect:
 1. `get_physical_menu_config({configId, section:'categories'})` → găsește `categoryId`-ul categoriei (după `name`) și starea `visible`.
 2. **Ascunde**: `set_physical_menu_category_fields({configId, categoryId, fields:{visible:false}})`. Produsele ei nu se mai randează; engine-ul repaginază restul.
 3. **Arată la loc**: două variante — `set_physical_menu_category_fields({configId, categoryId, fields:{visible:true}})` SAU, ca să revină la moștenirea implicită (vizibil), `set_physical_menu_category_fields({configId, categoryId, clear:['visible']})`.
-4. Confirmă: re-citește cu `get_physical_menu_config(section:'categories')` (vezi `visible` schimbat) și arată userului un screenshot (Chrome). Reîncarcă designerul ca să se vadă.
+4. Confirmă: re-citește cu `get_physical_menu_config(section:'categories')` (vezi `visible` schimbat) și arată userului un screenshot (browserul asistentului). Reîncarcă designerul ca să se vadă.
 > Nuanță: dacă vrei să ascunzi doar TITLUL categoriei (dar să lași produsele) → `fields:{titleHidden:true}`. Dacă vrei să ascunzi produse individuale, nu toată categoria → `set_physical_menu_item_fields({categoryId, fields:{visible:false}})` (sau `set_physical_menu_item_photo(size:'hidden')` doar pentru poze).
 
 ## Bucla de vision (cum vezi cum arată)

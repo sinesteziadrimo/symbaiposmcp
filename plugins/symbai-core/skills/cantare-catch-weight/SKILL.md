@@ -51,7 +51,7 @@ Dacă userul are un cântar cu protocol propriu pe care driverele actuale nu-l a
 4. Anunță-l: „Am cerut echipei Symbai integrarea cântarului «X Y» — referința SYM-NNNNN, te anunță pe email." Între timp, dacă cântarul vorbește ASCII standard, sugerează-i să încerce driverul „generic-ascii".
 
 ## Reguli (cele care contează)
-- **Tool MCP întâi, click rar.** Configurarea (cântare, catch-weight pe produs) are tool — folosește-l, nu reproduce prin click. Chrome e doar pentru a arăta rezultatul pe ecran.
+- **Tool MCP întâi, click rar.** Configurarea (cântare, catch-weight pe produs) are tool — folosește-l, nu reproduce prin click. Browserul asistentului e doar pentru a arăta rezultatul pe ecran.
 - **Confirmă prin citire, nu „pare bine pe ecran".** Tool-ul întoarce `success` + un rezumat — ăla e adevărul. Re-verifici cu `list_scale_devices` / re-citire produs.
 - **Nu inventa cifre.** Prețul pe kg, greutatea nominală, portul serial — le iei de la user. Ce nu știe, îl ajuți să afle (ex. portul COM îl vede în setările Windows ale PC-ului cu Print Agent).
 - **Greutate ≠ cantitate.** Câmpurile de greutate (`weighedKg`, `weighedQty`, `capturedWeight`) sunt doar pentru marfa „la greutate” (numărată în bucăți) și doar cu cifra de pe cântar. La marfa ținută în kg (făină, umplutură, cremă) cantitatea e deja greutatea: lasă câmpurile goale, nu copia cantitatea în ele. Tabelul și exemplul real sunt în `knowledge/cantare-catch-weight.md`, secțiunea „Marfa ținută în kg NU e «la greutate»”.

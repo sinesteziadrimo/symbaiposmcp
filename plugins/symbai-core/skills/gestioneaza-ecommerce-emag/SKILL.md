@@ -13,7 +13,7 @@ Pentru picking, colete și predare citește [depozit-colete-predare](../../knowl
 
 1. Citește **`knowledge/agent-operare-avansata.md`** pentru standardul de lucru cu acțiuni externe/retururi/bani, **`knowledge/ecommerce-magazin-online.md`** (concepte: variantă, colecție, feed, cod de reducere, RMA, marketplace; paginile; fluxurile pas-cu-pas; capcanele) și **`knowledge/condu-chrome.md`** (cum conduci Chrome: MCP întâi, deep-link, screenshot = livrabil, click doar la nevoie). Pentru partea de **livrare propriu-zisă** (AWB, curieri, dispecerat) leagă și `knowledge/livrari-comenzi-online.md`.
 2. **Context**: `list_brands` (+ `list_locations` la nevoie) → afli `brandId`. Magazinul online e per-brand; aproape toate citirile acceptă `brandId` opțional (lipsă = toate brandurile / brandul unic). Pentru eMAG: `get_emag_dashboard` îți dă conturile + `accountId` (dacă-s mai multe, ceri/folosești `accountId`).
-3. **Navigare**: paginile sunt rute separate `/ecommerce/<sectiune>` (NU un singur `/ecommerce?tab=`). Marketplace-urile, retururile și AWB-ul au sub-taburi cu **deep-link `?tab=`** (vezi tabelul). Link live exact = `gaseste_in_aplicatie("comenzi magazin online")`. **Arată** userul prin extensia Chrome (`claude-in-chrome`) + user logat: navighezi la link → screenshot. Fără extensie poți tot opera prin tool-uri, dar nu-i poți ARĂTA pagina — spune-i asta și oferă-i s-o conecteze.
+3. **Navigare**: paginile sunt rute separate `/ecommerce/<sectiune>` (NU un singur `/ecommerce?tab=`). Marketplace-urile, retururile și AWB-ul au sub-taburi cu **deep-link `?tab=`** (vezi tabelul). Link live exact = `gaseste_in_aplicatie("comenzi magazin online")`. **Arată** userul prin browserul asistentului (`symbai-browser`) + omul logat o dată în Symbai în fereastra lui: navighezi la link → screenshot. Fără browserul asistentului poți tot opera prin tool-uri, dar nu-i poți ARĂTA pagina — spune-i asta și cum primește browserul (skill `browserul-asistentului`).
 
 ## Fluxul hibrid — ce tool pentru ce cere userul (cheat table)
 
@@ -75,7 +75,7 @@ Citește mereu cu un tool ÎNAINTE de a scrie. Numele de mai jos sunt tool-urile
 ## Legături
 - Concepte + pagini + fluxuri + capcane magazin online → `knowledge/ecommerce-magazin-online.md`.
 - Livrare propriu-zisă (AWB la curier, dispecerat flotă, abonamente) → `knowledge/livrari-comenzi-online.md`.
-- Cum conduci Chrome (deep-link, screenshot = livrabil, click doar la nevoie, fallback fără extensie) → `knowledge/condu-chrome.md`.
+- Cum conduci Chrome (deep-link, screenshot = livrabil, click doar la nevoie, fallback fără browserul asistentului) → `knowledge/condu-chrome.md`.
 - Produse/variante/feed-uri de completat (imagini, descrieri, preț) → skill-ul `adauga-produs-reteta`; import în masă → `importa-date`.
 - Reclame Google/Facebook care consumă feed-ul, postări, recenzii produse → `marketing-social.md` / skill-ul `raspunde-recenzii`.
 - Conectarea contului Meta pentru Catalog/Ads → skill-ul `conecteaza-meta`.

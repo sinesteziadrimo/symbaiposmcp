@@ -5,7 +5,7 @@ description: Livrarea hands-free — dispecerat cu flotă proprie, comenzi la te
 
 # Gestionează livrarea — dispecerat + flotă + curieri, prin MCP, click rar
 
-Userul (proprietar/manager) vrea să VADĂ și să CONDUCĂ livrarea: cine livrează acum, ce comenzi sunt în lucru, cui dă o comandă, de ce a eșuat una, cât îl costă flota. **Aproape tot se face prin conexiune (tool-uri MCP `symbai`) — rapid și sigur.** Chrome îl folosești doar ca să NAVIGHEZI la pagina potrivită (link direct) și să-i ARĂȚI rezultatul (screenshot), nu ca să te chinui cu mouse-ul prin kanban și hărți. Dispeceratul (`/deliveries/dispatch`, Mission Control) e o pagină grea, cu drag-and-drop și hartă — o conduci prin tool-uri, nu prin click.
+Userul (proprietar/manager) vrea să VADĂ și să CONDUCĂ livrarea: cine livrează acum, ce comenzi sunt în lucru, cui dă o comandă, de ce a eșuat una, cât îl costă flota. **Aproape tot se face prin conexiune (tool-uri MCP `symbai`) — rapid și sigur.** Browserul asistentului îl folosești doar ca să NAVIGHEZI la pagina potrivită (link direct) și să-i ARĂȚI rezultatul (screenshot), nu ca să te chinui cu mouse-ul prin kanban și hărți. Dispeceratul (`/deliveries/dispatch`, Mission Control) e o pagină grea, cu drag-and-drop și hartă — o conduci prin tool-uri, nu prin click.
 
 ## Înainte de orice
 
@@ -113,7 +113,7 @@ Citește [livrari-telefon-memorie-clienti](../../knowledge/livrari-telefon-memor
 - Pe o piață comună (`get_market_phone_ordering` spune piața), comanda se notează pe site-ul pieței în mod dispecer, ca rutarea să aleagă restaurantul. Nu o crea cu `create_quick_delivery_order` pe unitatea care a răspuns, decât dacă userul cere explicit „doar la noi".
 - Telefonul de comenzi se configurează în Symbai Staff (Profil → Setări → „Telefon de comenzi"). Nu există unealtă MCP care să pornească identificarea apelantului pe telefon.
 
-## Cazurile rare unde chiar dai click (Chrome activ)
+## Cazurile rare unde chiar dai click (browserul activ)
 Aproape nimic din dispecerat nu cere click — dar:
 - **Deschiderea unui schimb de vehicul** (livrator + vehicul + km la plecare) NU are tool MCP → ghidează userul în `/deliveries/fleet` → tab Schimburi → „Deschide schimb", sau apeși tu butonul (citește pagina, găsește elementul după text — vezi `condu-chrome.md` regula d). Fără schimb deschis, `assign_orders_to_driver` refuză.
 - **Desenul conturului unei zone pe hartă** — `create_delivery_zone`/`update_delivery_zone` acceptă `boundary` ca GeoJSON dacă îl ai, dar desenul liber pe hartă se face în `/deliveries/zones`. Taxa, pragul, comanda minimă, ora cutoff — toate prin tool, fără hartă.
@@ -148,7 +148,7 @@ Aproape nimic din dispecerat nu cere click — dar:
 ## Legături
 - Creșterea profitabilității, ponderea delivery, campanii native Wolt/Glovo/Bolt și asistent periodic → [condu-livrarile](../condu-livrarile/SKILL.md). Dispeceratul și alocarea curierilor rămân în acest skill.
 - Concepte + toate paginile modulului + fluxuri + capcane (Glovo nu apare, livratorul „Offline", zone per locație, tracking public) + tabele SQL → `knowledge/livrari-comenzi-online.md`.
-- Cum conduci Chrome (deep-link, screenshot = livrabil, click pe element doar la nevoie, fallback fără extensie, unitatea activă) → `knowledge/condu-chrome.md`.
+- Cum conduci Chrome (deep-link, screenshot = livrabil, click pe element doar la nevoie, fallback fără browserul asistentului, unitatea activă) → `knowledge/condu-chrome.md`.
 - Rute exacte + sub-tab-uri `?tab=` → `gaseste_in_aplicatie(termen)` / `knowledge/navigare-rapida.md` (skill `gaseste-pagina`).
 - Magazinul online ca modul (comenzi, fraudă, marketplace, transport) → `knowledge/ecommerce-magazin-online.md`. Marcarea livratorului + roluri + ture → skill-ul `gestioneaza-personal`. Reconcilierea plăților pe canale → skill-ul `rapoarte-preturi` (`/finance?tab=reconciliation`).
 - Ceva ce nu se poate prin conexiune (deschis schimb, desen contur pe hartă, funcție lipsă) → ghidează în app + `trimite_ticket_symbai` (sugestie).

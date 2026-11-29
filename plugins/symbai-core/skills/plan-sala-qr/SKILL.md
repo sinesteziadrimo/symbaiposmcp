@@ -43,10 +43,10 @@ Tabel intenție → tool MCP (toate scrierile cer modulul **Setări & Configurar
 - Nu inventa URL-uri — dacă nu ești sigur, `gaseste_in_aplicatie("plan de sală designer")` / `gaseste_in_aplicatie("coduri QR mese")` îți dau pagina + linkul direct.
 
 ## Cum ARĂȚI userului (screenshot = livrabilul)
-Userul nu vede conexiunea ta. După o rearanjare/rutare, deschide pagina relevantă (`/plan-sala` pentru layout, `/qr-codes` pentru QR-uri) și fă-i **screenshot** „uite cum arată acum" — ai nevoie de extensia Chrome (`claude-in-chrome`) + user logat. Fără extensie poți tot face munca prin MCP, dar nu i-o poți arăta — spune-i clar și dă-i linkul direct ca să dea refresh (`condu-chrome.md`, regula h).
+Userul nu vede conexiunea ta. După o rearanjare/rutare, deschide pagina relevantă (`/plan-sala` pentru layout, `/qr-codes` pentru QR-uri) și fă-i **screenshot** „uite cum arată acum" — ai nevoie de browserul asistentului (`symbai-browser`) + omul logat o dată în Symbai în fereastra lui. Fără browserul asistentului poți tot face munca prin MCP, dar nu i-o poți arăta — spune-i clar și dă-i linkul direct ca să dea refresh (`condu-chrome.md`, regula j).
 
 ## Cazurile rare care cer un CLICK
-Aproape tot e prin MCP. Click pe element (nu pe pixeli, după `read_page`/`find`) doar pentru:
+Aproape tot e prin MCP. Click pe element (nu pe pixeli, după `snapshot`/`find`) doar pentru:
 - **Salvarea finală în Designer** dacă userul a tras ceva manual între timp (mutările tale prin MCP se salvează singure — scriu și în rândul mesei, și în canvas).
 - **Printarea/exportul QR-urilor** din `/qr-codes` (butonul de print/PDF) — generarea e prin MCP, dar tipărirea fizică o face userul. În dialogul „Printează pe șablon", câmpurile `{{customText1}}`...`{{customText4}}` apar automat dacă șablonul le folosește.
 - **NU cer click — plan nou, copie, săli și mese de scos**, prin conexiune: plan nou `create_floor_config(name, brandId, locationId, zoneIds?)` (o așezare peste zonele și mesele fizice existente); copie a unui plan `duplicate_floor_plan(sourceFloorConfigId, name, previewOnly?)`; o sală dublată sau nefolosită se șterge din designerul planului (zonele sunt PARTAJATE între planuri: o sală desenată și pe alte planuri dispare din toate); mese care nu se mai folosesc `retire_floor_tables(tableIds, previewOnly?)` — le scoate din uz fără să le ștergă (notele, QR-ul și istoricul rămân). Configurațiile întregi nu se șterg prin conexiune.
@@ -66,7 +66,7 @@ Aproape tot e prin MCP. Click pe element (nu pe pixeli, după `read_page`/`find`
 - **Limbaj de restaurant**, nu jargon: „mut masa", „aranjez terasa", „grupez mesele pe ospătari", „rutez zona la barul corect", „QR care duce la promoție" — nu jargon tehnic (id-uri sau nume de câmpuri interne).
 
 ## Legături
-- Doctrina generală Chrome (deep-link, screenshot = livrabil, click pe element, fallback fără extensie) → `knowledge/condu-chrome.md`.
+- Doctrina generală Chrome (deep-link, screenshot = livrabil, click pe element, fallback fără browserul asistentului) → `knowledge/condu-chrome.md`.
 - Geometria pe canvas + dubla scriere + cele două sisteme de QR (detaliu tehnic-pe-înțeles) → `knowledge/plan-sala-qr.md`.
 - Structura inițială a sălii (zone/mese/configurații/program prin MCP, capcanele de ordine) → `knowledge/onboarding/06-sala-qr.md` + skill-ul `onboarding-symbai`.
 - Legarea turei ospătarului de raion (ca să ruteze comenzile QR) → skill-ul `gestioneaza-personal` (Program Salon, modalul de tură).

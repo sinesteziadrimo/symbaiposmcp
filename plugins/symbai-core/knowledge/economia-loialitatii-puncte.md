@@ -28,7 +28,7 @@ Un program de puncte care funcționează nu se câștigă din mecanica complicat
 5. Creează recompensele: `create_loyalty_reward` (de obicei 2-3 recompense — una de intrare ușor de atins + 1-2 mai mari). [marketing]
 6. **Setările generale ale programului** (program activ, rata de câștig, valoarea răscumpărării, bonus înscriere/aniversare/online) se fac **din aplicație**, în Setări → Loialitate — acea pagină nu se configurează prin această conexiune.
 7. Pregătește automatizările de susținere: `seed_crm_playbooks` (aniversare + inactivitate). [marketing]
-8. Verifică REAL: deschide pagina de loialitate (Chrome / `gaseste_in_aplicatie`) și testează pe un client cu `get_guest_loyalty_detail` că punctele se acumulează cum trebuie. [citire]
+8. Verifică REAL: deschide pagina de loialitate (browserul asistentului / `gaseste_in_aplicatie`) și testează pe un client cu `get_guest_loyalty_detail` că punctele se acumulează cum trebuie. [citire]
 
 ### 2. Acordare / consumare puncte manual (corecții, gesturi, recompense la casă)
 - Acordare punctuală (compensație, eveniment, corectare): `award_loyalty_points` cu `confirm:true`. [marketing]

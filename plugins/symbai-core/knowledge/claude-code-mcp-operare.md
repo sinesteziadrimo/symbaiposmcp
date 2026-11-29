@@ -16,9 +16,9 @@ Pentru lucrari complexe (onboarding, importuri, productie, stocuri, website, cam
 1. **Skill-ul potrivit** — workflow-ul pas-cu-pas. Exemplu: `gestioneaza-comunicare`, `adauga-produs-reteta`, `gestioneaza-stocuri`, `onboarding-symbai`.
 2. **Knowledge-ul potrivit** — concepte, pagini, capcane si limbaj client-facing.
 3. **Tool-urile MCP `symbai`** — date live si actiuni reale in instanta clientului.
-4. **Chrome** — doar pentru navigare, confirmare vizuala si interactiuni fara API.
+4. **Browserul asistentului** (`symbai-browser`) — doar pentru navigare, confirmare vizuala si interactiuni fara API.
 
-Ordinea normala: skill -> knowledge -> MCP read -> MCP write/dry-run -> confirmare -> MCP write real -> MCP read de verificare -> Chrome daca userul vrea sa vada.
+Ordinea normala: skill -> knowledge -> MCP read -> MCP write/dry-run -> confirmare -> MCP write real -> MCP read de verificare -> browserul asistentului daca userul vrea sa vada.
 
 ## Standard Senior Pentru Task-Uri Complexe
 
@@ -79,7 +79,7 @@ Reguli:
 
 MCP lucreaza pe date live, dar nu este un seif de parole. Serverul redacteaza intentionat campurile de tip credential sau secret din raspunsuri: parole, tokenuri OAuth/API, chei marketplace, parola SMTP, configuratii de retea/router, PIN/parola/CNP/salarii angajati, tokenuri de semnare contract si tokenuri publice de plata/tracking.
 
-Daca userul cere un secret in clar, nu incerca SQL sau workaround. Raspunsul corect: "nu pot vedea parola/tokenul in clar; pot verifica daca integrarea este configurata si te duc la pagina unde o regenerezi/reconectezi". Pentru diagnostic foloseste tool-ul semantic (`verifica_integrare`, `comms_get_status`, `list_courier_accounts`, `get_config_status`, `list_locations`, `list_suppliers`) si apoi link vizual prin `gaseste_in_aplicatie`/Chrome daca trebuie reconfigurat.
+Daca userul cere un secret in clar, nu incerca SQL sau workaround. Raspunsul corect: "nu pot vedea parola/tokenul in clar; pot verifica daca integrarea este configurata si te duc la pagina unde o regenerezi/reconectezi". Pentru diagnostic foloseste tool-ul semantic (`verifica_integrare`, `comms_get_status`, `list_courier_accounts`, `get_config_status`, `list_locations`, `list_suppliers`) si apoi link vizual prin `gaseste_in_aplicatie`/browserul asistentului daca trebuie reconfigurat.
 
 Exemple utile pentru agenti: `list_brands` arata `smtpConfigured`, nu parola SMTP; `list_locations` poate arata locatia si brandurile, nu credentialele routerului; `list_suppliers` pastreaza date operationale ca CUI/contact/IBAN, dar nu tokenuri/parole de portal; `get_event_fiche` ascunde date sensibile de angajat/contract/plata; `export_customer_gdpr_data` nu expune tokenul public de tracking al comenzilor.
 
@@ -93,7 +93,7 @@ Pentru orice actiune cu efect:
 4. **Confirmare explicita** — mai ales pentru trimiteri externe, bani, stergeri/anonimizari, activari, modificari in masa.
 5. **Write** — apeleaza tool-ul cu `confirm:true` doar dupa confirmarea userului.
 6. **Verify by read** — confirma cu tool de citire, nu cu cache-ul din browser.
-7. **Show in Chrome** — daca userul vrea sa vada sau fluxul este vizual.
+7. **Arata in browserul asistentului** — daca userul vrea sa vada sau fluxul este vizual.
 
 ## Confirmare Obligatorie
 
@@ -123,7 +123,7 @@ Aplicatia poate tine date in cache. Daca un tool MCP a returnat succes, nu repet
 - dupa rezervare -> tool de rezervari;
 - dupa CRM/deal -> tool de citire CRM.
 
-Chrome este dovada vizuala pentru user, nu sursa primara de verificare dupa write.
+Browserul asistentului este dovada vizuala pentru user, nu sursa primara de verificare dupa write.
 
 ## Verificat Nu Înseamnă Complet — Întreabă-te Ce Pas-Pereche Lipsește
 
@@ -186,14 +186,14 @@ Formularea corectă când nu ești sigur: „raportul zice X, dar el numără do
 trebuie să verific și Z". Un patron preferă un răspuns cu o rezervă adevărată în locul unuia curat și
 fals — pe al doilea îl descoperă peste trei luni, când nu mai poate reconstitui nimic.
 
-## Navigare Si Chrome
+## Navigare Si Browser
 
 Pentru "du-ma la", "arata-mi", "unde este":
 
 1. Cauta intai in `navigare-rapida.md`.
 2. Daca nu este clar, foloseste `gaseste_in_aplicatie("termen scurt")`.
-3. Deschide cu extensia Chrome daca este conectata.
-4. Daca extensia nu este conectata, da linkul si continua cu MCP unde se poate.
+3. Deschide pagina in browserul asistentului Symbai (`symbai-browser`: `navigate`, apoi `snapshot`). Extensia Chrome doar daca omul o cere anume.
+4. Daca browserul asistentului nu este disponibil, da linkul si continua cu MCP unde se poate (skill-ul `browserul-asistentului` spune cum il primeste).
 
 Nu inventa URL-uri. Pentru taburi, prefera deep-link-uri stabile cu `?tab=`.
 

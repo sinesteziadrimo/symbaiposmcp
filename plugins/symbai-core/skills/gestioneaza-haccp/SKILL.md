@@ -53,7 +53,7 @@ Userul (proprietar/bucătar-șef/manager) vrea să țină evidența HACCP fără
 - **Permisiune**: scrierile (loghează temperatură, incident, bifează curățenie, răcire) cer modulul **Setări & Configurare** (`setari`) pe token; citirile + recall + lista clienților expuși cer `readModule`. „Permisiune insuficientă" → portal Hub → Acces AI → bifează modulul.
 
 ## Legături
-- Doctrina Chrome (deep-link, screenshot = livrabil, click pe element doar la nevoie, fallback fără extensie) → `knowledge/condu-chrome.md`.
+- Doctrina Chrome (deep-link, screenshot = livrabil, click pe element doar la nevoie, fallback fără browserul asistentului) → `knowledge/condu-chrome.md`.
 - Concepte HACCP (jurnale, praguri, răcire rapidă, recall) → `knowledge/haccp.md`.
 - Loturi & trasabilitate (de unde vine `lotId`, cum se leagă recall-ul de producție) → `knowledge/productie-fabrica.md` / `knowledge/productie-restaurant.md` (după modul clientului) + skill-ul `productie-flux`.
 - Rețete/alergeni (siguranța alimentară pe produs) → skill-ul `adauga-produs-reteta`; recepția mărfii (loturi la intrare) → skill-ul `receptie-factura-furnizor`.

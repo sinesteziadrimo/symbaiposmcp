@@ -23,7 +23,7 @@ Symbai are **două programe de fidelitate complet separate** — nu le amesteca,
 ## Înainte de orice
 1. Citește **`knowledge/loialitate-fidelizare.md`** (concepte: punct, regulă de acumulare, nivel/tier, recompensă, RFM, alertă de scădere; cele 4 pagini; fluxurile pas-cu-pas; capcanele — mai ales „POS ≠ hotel" și „punctele doar pentru clienți identificați") și **`knowledge/condu-chrome.md`** (doctrina: MCP întâi, deep-link, screenshot = livrabil, click doar la nevoie). Pentru găsirea clienților valoroși/segmentare vezi și **`knowledge/segmentare-clienti.md`**.
 2. **Context:** `list_brands` + `list_locations` → afli `brandId`/`locationId` (aproape toate tool-urile de loialitate le cer).
-3. **Vizibil pentru user:** ai nevoie de extensia Chrome (`claude-in-chrome`) + user logat ca să-i arăți pagina. Dacă nu e conectată, poți tot lucra prin tool-uri „pe orb", dar spune-i clar că nu-i poți ARĂTA rezultatul; oferă-i s-o conecteze.
+3. **Vizibil pentru user:** ai nevoie de browserul asistentului (`symbai-browser`) + omul logat o dată în Symbai în fereastra lui ca să-i arăți pagina. Dacă lipsește, poți tot lucra prin tool-uri „pe orb", dar spune-i clar că nu-i poți ARĂTA rezultatul; spune-i cum primește browserul (skill `browserul-asistentului`).
 
 ## A) Loialitate HOTEL — set complet prin MCP
 
@@ -67,7 +67,7 @@ Acum există tool-uri MCP dedicate pentru programul POS. Folosește-le întâi p
 - Acordare/corecție puncte client POS → `award_customer_loyalty_points(customerId, points, reason)`. `points` pozitiv adaugă, negativ scade; motivul rămâne în ledger. Dacă scazi mai mult decât soldul, tool-ul plafonează la soldul existent și întoarce `requestedPoints` + `pointsChanged` (valoarea aplicată real).
 - După orice scriere POS: verifică prin `get_pos_loyalty_config` sau `get_customer_loyalty`, apoi deschide `/loyalty?tab=settings` sau `/loyalty?tab=customers` și spune userului să dea refresh dacă browserul ține cache.
 
-**Ce rămâne în pagină (Chrome / ghidare):**
+**Ce rămâne în pagină (browserul asistentului / ghidare):**
 - `navigate("/loyalty?tab=settings")` — niveluri/tier-uri POS, recompense, campanii speciale și verificarea vizuală a setărilor.
 - `navigate("/loyalty?tab=customers")` — clienți cu puncte, solduri, istoric, filtrare pe nivel.
 - `navigate("/loyalty?tab=overview")` — privire de ansamblu: puncte emise/răscumpărate, top clienți.
@@ -93,7 +93,7 @@ Pentru „pornește programul de fidelitate" la POS: citește întâi `get_pos_l
 
 ## Legături
 - Concepte + fluxuri + FAQ + capcane loialitate → `knowledge/loialitate-fidelizare.md`.
-- Cum conduci Chrome (deep-link `?tab=`, screenshot = livrabil, click doar la nevoie, fallback fără extensie) → `knowledge/condu-chrome.md`.
+- Cum conduci Chrome (deep-link `?tab=`, screenshot = livrabil, click doar la nevoie, fallback fără browserul asistentului) → `knowledge/condu-chrome.md`.
 - Găsirea VIP-urilor / clienților care pleacă, segmente → `knowledge/segmentare-clienti.md` + skill-ul `gestioneaza-crm`.
 - Trimiterea ofertei de reactivare după win-back → `knowledge/email-marketing.md` / `knowledge/marketing-social.md` + skill-ul `programeaza-postare`.
 - Respectarea consimțământului înainte de campanii → `knowledge/gdpr-clienti-oaspeti.md`.

@@ -154,7 +154,7 @@ Export PDF / Excel atât pentru raportul live cât și pentru snapshot.
 - **Închidere de lună:** `create_pnl_snapshot` (îngheață raportul), `add_pnl_snapshot_adjustment` (adaugă o cheltuială/venit suplimentar pe snapshot).
 - **Clasificarea (manela):** `create_product_type`, `update_product_type`, `update_product_type_accounts_per_unit` — leagă tipurile de produs la categorii (ce decide unde cad banii). Plus `raport_vanzari`, `analyze_food_costs`, `get_accounting_overview`, `execute_sql_query` (read-only).
 
-**Ce rămâne în aplicație** (ghidează cu `gaseste_in_aplicatie` + deschide pagina dacă extensia Chrome e conectată): legarea fină tip-produs↔categorie cu bifare vizuală, mod avansat conturi↔categorie, configurarea vizuală a segmentelor de livrări (`/reports/pnl-livrari`), lock cu parolă pe snapshot, adăugarea de angajați manuali și evenimente în snapshot, export PDF/Excel. Dacă un tool nu există încă pe instanța clientului (server mai vechi), fă fallback la pagină.
+**Ce rămâne în aplicație** (ghidează cu `gaseste_in_aplicatie` + deschide pagina în browserul asistentului): legarea fină tip-produs↔categorie cu bifare vizuală, mod avansat conturi↔categorie, configurarea vizuală a segmentelor de livrări (`/reports/pnl-livrari`), lock cu parolă pe snapshot, adăugarea de angajați manuali și evenimente în snapshot, export PDF/Excel. Dacă un tool nu există încă pe instanța clientului (server mai vechi), fă fallback la pagină.
 
 ## Întrebări frecvente
 

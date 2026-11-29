@@ -3,7 +3,7 @@
 > Anexă la `prezentare-vanzare.md` + `prezentare-vanzare-campuri.md`. Aici e CUM construiești o prezentare **prin conexiune (MCP), completând JSON** — nu clicând în UI. `campuri.md` = ce câmpuri există (vederea din UI); ACEST fișier = cum le scrii prin tool-uri. Folosește-l când vrei să faci o prezentare „dintr-o suflare", fără zeci de click-uri.
 
 ## Regula de aur a construcției prin MCP
-**Scaffold + datele „grele" prin MCP (completezi JSON), apoi ARĂȚI rezultatul în Chrome schimbând tab-urile.** Nu te chinui să dai click pentru fiecare câmp — pui JSON-ul printr-un `patch_presentation`, apoi navighezi în pagină DOAR ca să-i arăți userului ce-a ieșit (și ca să rulezi Preview-ul în fața lui).
+**Scaffold + datele „grele" prin MCP (completezi JSON), apoi ARĂȚI rezultatul în browserul asistentului schimbând tab-urile.** Nu te chinui să dai click pentru fiecare câmp — pui JSON-ul printr-un `patch_presentation`, apoi navighezi în pagină DOAR ca să-i arăți userului ce-a ieșit (și ca să rulezi Preview-ul în fața lui).
 
 ## Tool-urile de BAZĂ (recap)
 > Ai 6 tool-uri de scaffold/citire/scriere top-level, tool-uri granulare de bibliotecă și quick actions pentru operații frecvente (badge durere, intro vizibil, reveal/follow-up, slide design).
@@ -30,7 +30,7 @@
 - **Imagine cover:** pune `coverImageUrl` la `create_presentation_from_template` sau prin `patch_presentation(patch:{coverImageUrl, coverImageObjectPosition})`. Aceeași imagine apare pe ecranul de start și pe primul slide de tip cover generat de etapa intro.
 - **Focalizare imagine:** `coverImageObjectPosition` e CSS object-position (ex. `"50% 35%"`) și se folosește atât la start screen, cât și la slide-ul cover.
 - **Ascunde primul slide:** `set_presentation_intro_visible(presentationId, visible:false)` setează `flowV2.showIntro=false` fără să retrimiți tot `flowV2`. E eficient pe prezentările Flow V2; dacă prezentarea e încă pe v1, tool-ul întoarce warning și trebuie folosit editorul/fluxul potrivit.
-- **Verificare:** `get_presentation(section:"flow")` → `showIntro:false`, apoi Preview în Chrome ca să vezi că primul pas e discovery/următorul pas dorit.
+- **Verificare:** `get_presentation(section:"flow")` → `showIntro:false`, apoi Preview în browserul asistentului ca să vezi că primul pas e discovery/următorul pas dorit.
 
 ---
 
@@ -247,7 +247,7 @@ Ex: `apply_slide_design(preset:"hero-image", content:{title:"Petreceri fără b�
 - **Paletă o singură dată.** Setează `theme` (preset + `primary`/`accent` din brand) o dată; lasă blocurile fără `color` explicit ca să moștenească brandul. Maxim 1 accent dominant. **Preset-uri premium 2026:** `onyx-gold`, `vibrant-gradient`, `editorial-noir`, `deep-emerald`, `sapphire-executive` (+ cele clasice — `list` prin TemaEditor).
 - **Vocabular care arată premium** (din gold-standard): `heading + image + (bullets|comparison|kpi|stat-grid) + quote`. **Evită** `timeline/chart/embed/divider/spacer` — gold-standardul aproape nu le folosește.
 - **Imagine mereu** `rounded` + `aspectRatio` corect. De unde URL: `browse_brand_media(brandId)` (biblioteca brandului), upload în aplicație, sau URL public extern. Prin MCP setezi DOAR URL-ul.
-- **Workflow:** `apply_slide_design` per slide → `check_presentation_health` → deschizi Chrome pentru Preview (arăți rezultatul, nu doar „tool success").
+- **Workflow:** `apply_slide_design` per slide → `check_presentation_health` → deschizi Preview în browserul asistentului (arăți rezultatul, nu doar „tool success").
 
 ---
 
@@ -341,14 +341,14 @@ Pe **o opțiune de răspuns** (la o întrebare discovery; intro fields acceptă 
 
 Și **întrebarea/slide-ul întreg** poate avea condiție de vizibilitate (`visibleWhen`/`skipIf`) ca să apară doar pentru anumite profiluri. Tipuri de slide pe care le poți pune: `info` (conținut bogat — 18 blocuri: heading/text/kpi/comparison/bullets/image/chart/timeline/cta...), `question` (discovery + wishlist multiselect), pereche durere+soluție (din bibliotecă, prin Flux), calcul, dovadă, ofertă. Slide-urile statice de tip `info`/`question` se adaugă în `slides[]`; perechile durere/soluție/calc/dovadă/ofertă vin din bibliotecă, controlate din `flowV2`.
 
-## Verifică coerența DOAR prin MCP (când n-ai Chrome, înainte de Preview)
+## Verifică coerența DOAR prin MCP (când n-ai browserul asistentului, înainte de Preview)
 **Cel mai simplu: `check_presentation_health(brandId, presentationId)`** (read-only) — un singur apel care prinde toate cele 5 cauze tăcute de „deck plat" (id-uri orfane: painId/dominantPains/calculationId; durere fără soluție; placement-mismatch; count>conținut; ofertă lipsă) și întoarce `warnings[]` + diagnostic per pas de flux (ce e activ, ce id referă, dacă există). **Rulează-l ÎNAINTE de a declara prezentarea gata** — dacă `healthy:true`, în Preview o să vezi tipologie detectată + dureri + deck plin.
 
 (Bonus: `patch_presentation`/`save_presentation`/`setup_two_phase_calculation` întorc deja `warnings[]` la fiecare scriere — deci prinzi orfanii pe loc.) Manual, dacă vrei să verifici singur: (1) `list_presentation_library_items(kind:"pain")` → `painId`-urile existente; (2) `get_presentation(section:"typologies")` → fiecare `dominantPains` ⊆ ele; (3) fiecare durere cu `addressedByFeatures` ne-gol; (4) `get_presentation(section:"flow")` → `diagnostics[]` arată calc enabled + id existent; (5) fiecare `painTrigger.painId` ∈ painId-uri.
 
 ---
 
-## Loop-ul „arată în Chrome" (după ce ai pus JSON-ul)
+## Loop-ul „arată în browserul asistentului" (după ce ai pus JSON-ul)
 1. `gaseste_in_aplicatie("configurare prezentare")` → linkul (`/settings/sales-crm?tab=presentation`).
 2. În pagină: **selectează unitatea brandului** pe care ai construit (selectorul de sus se resetează la reload — re-selectează-l) → tab **Configurare prezentare** → click pe prezentarea ta în lista din stânga.
 3. **Schimbă tab-urile de secțiuni** (Flux ✨ / Intro / Discovery / Dureri / Soluții / Tipologii / Tema / Calcule / Obiecții / Dovezi / Oferte / Preview) ca să arăți fiecare parte. Badge-urile confirmă patch-ul: „Intro (10)", „Dureri (14)", 💔 N pe un câmp = N dureri legate.
@@ -364,7 +364,7 @@ get_presentation(section:"intro") ; patch_presentation(patch:{introFields})  // 
 get_presentation(section:"offers"); patch_presentation(patch:{offers})       // pachetele tale
 get_presentation(section:"flow")  ; patch_presentation(patch:{flowV2})       // ce pași/câte elemente
 → editări fine per-durere/soluție/întrebare = tool-urile GRANULARE (patch/add_presentation_library_item)
-→ verifici coerența id prin MCP, apoi deschizi Chrome pentru Preview (tipologie + deck plin)
+→ verifici coerența id prin MCP, apoi deschizi Preview în browserul asistentului (tipologie + deck plin)
 ```
 
 ## Cross-link

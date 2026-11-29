@@ -90,7 +90,7 @@ Tab-ul „QR" controlează comanda prin scanarea codului de pe masă. Trei piese
 - Linkul live exact: `gaseste_in_aplicatie("configurare portal")` / `gaseste_in_aplicatie("jocuri")` — sursa autoritară de navigare. **Nu inventa URL-uri.**
 
 ## Cum ARĂȚI rezultatul
-Userul nu vede conexiunea ta. După o schimbare (mai ales de aspect — culori, font), deschide portalul în Chrome și **fă screenshot** ca dovadă „uite cum arată acum" (ai nevoie de extensia `claude-in-chrome` + user logat). Schimbarea de aspect/texte e VIZUALĂ — un screenshot convinge mai mult decât o confirmare în text. Fără extensie: faci tot prin MCP, dar spune-i clar „am schimbat prin conexiune, dă refresh la portal ca să vezi" + dă-i link (vezi `condu-chrome.md`, fallback).
+Userul nu vede conexiunea ta. După o schimbare (mai ales de aspect — culori, font), deschide portalul în browserul asistentului și **fă screenshot** ca dovadă „uite cum arată acum" (ai nevoie de browserul asistentului (`symbai-browser`) + omul logat o dată în Symbai în fereastra lui). Schimbarea de aspect/texte e VIZUALĂ — un screenshot convinge mai mult decât o confirmare în text. Fără browserul asistentului: faci tot prin MCP, dar spune-i clar „am schimbat prin conexiune, dă refresh la portal ca să vezi" + dă-i link (vezi `condu-chrome.md`, fallback).
 
 ## Cazurile rare care cer click (în pagină, nu prin MCP)
 - **Logoul portalului** — e logoul brandului (setările brandului), nu un câmp al portalului. Pozele, video-urile și fonturile portalului (banner, blocuri, copertă meniu, fonturi proprii) se urcă prin MCP cu `prepare_portal_media_transfer` → `attach_portal_media_transfer`; din pagină merg tot, cu butonul de încărcare de lângă fiecare câmp.
@@ -120,7 +120,7 @@ Userul nu vede conexiunea ta. După o schimbare (mai ales de aspect — culori, 
 - Conceptele portalului (toate tool-urile + ce înseamnă aspect/funcționalități/texte/afișare/meniu public/QR, Nivelul QR cu ghid de recomandare, lanțul de rutare QR→ospătar, spotlight, ce e „doar din pagină") → `knowledge/portal-config.md`.
 - Cum ajunge comanda QR la ospătar + raioane + cele două sisteme QR → `knowledge/comenzi-mese-ospatari.md` + `knowledge/plan-sala-qr.md` + skill-ul `gestioneaza-personal` (tura legată de raion).
 - Jocuri & atracții complet (slot, prep, label, exclusivitate, excepții, prețuri pe label, FAQ + capcane) → `knowledge/jocuri-activitati.md`.
-- Cum conduci Chrome (deep-link, screenshot = livrabil, click pe element nu pe pixel, fallback fără extensie) → `knowledge/condu-chrome.md`.
+- Cum conduci Chrome (deep-link, screenshot = livrabil, click pe element nu pe pixel, fallback fără browserul asistentului) → `knowledge/condu-chrome.md`.
 - Rezervări de masă, contracte, avansuri, evenimente/petreceri legate de portal → `knowledge/rezervari-clienti-evenimente.md` + skill-ul `gestioneaza-crm`.
 - Meniul public arată produsele din meniul tău → produse/prețuri/categorii prin skill-ul `adauga-produs-reteta`; meniul TIPĂRIT (alt lucru) → skill-ul `meniu-fizic`.
 - E pasul de onboarding „Website & portal clienți" — vezi `onboarding/12-website-portal-livrari.md` + `onboarding/harta-pasi-wizard.md`.

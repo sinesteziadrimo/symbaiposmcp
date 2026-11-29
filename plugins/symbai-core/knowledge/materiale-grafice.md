@@ -58,7 +58,7 @@ Un element are: `type` (`text` | `image` | `shape` | `separator` | `qr-slot`), p
 2. **Citește înainte de a edita**: `get_material_design` îți dă id-urile + pozițiile în procente. Editezi pe id.
 3. **Principii de design** (aplică-le mereu): un singur punct focal pe coală; ierarhie clară (titlu mare → subtitlu → corp); contrast bun text/fundal (citibil); aliniere (folosește `arrange_material_elements`, nu „la ochi"); spațiu de respirație (nu înghesui); maxim 2–3 culori + 1–2 fonturi; CTA clar („Scanează", „Comandă", „Rezervă"); consecvență cu brandul (`apply_brand_to_material`).
 4. **Brand**: `apply_brand_to_material` recolorează la paleta clientului + pune fontul + (opțional) logo-ul. Folosește-l ca materialul să arate „al lor”.
-5. **Arată rezultatul**: deschide `/graphic-materials` (link în răspunsuri / `gaseste_in_aplicatie("materiale grafice")`); cu extensia Chrome poți face screenshot = livrabilul. Userul exportă PDF/PNG din studio (butonul „Descarcă").
+5. **Arată rezultatul**: deschide `/graphic-materials` (link în răspunsuri / `gaseste_in_aplicatie("materiale grafice")`); cu browserul asistentului poți face screenshot = livrabilul. Userul exportă PDF/PNG din studio (butonul „Descarcă").
 
 ## QR pe materiale
 
