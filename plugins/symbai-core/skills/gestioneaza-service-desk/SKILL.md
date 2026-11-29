@@ -42,6 +42,7 @@ La „fă rolurile pentru service desk” / „ce roluri îmi trebuie la suport�
 
 ## Când ceva nu merge
 
+- **Service Desk nu apare deloc în meniu** („nu văd Service Desk”, „suntem firmă de IT”) → unitatea nu lucrează încă ca „Prestator servicii” cu tipul „Suport IT”. Firma și-o alege singură, oricând: citește cu `get_unit_activities`, apoi, cu acordul omului, `set_unit_activity` (activitate `prestator_servicii`, tipServicii `it`). Vizual: Setări → General → „Activitatea fiecărei unități”. Activitatea aleasă pe unitate are prioritate față de cea primită la înregistrare.
 - **„Preia următorul” nu dă nimic** → coada e goală sau omul nu e în nicio echipă; pe echipă îl pune administratorul (`save_service_desk_team`).
 - **Clientul n-a primit răspunsul** → tichetul nu are email, conversație sau acces în portal; rezultatul trimiterii spune asta.
 - **Stocul nu s-a scăzut la piesă** → lipsește dreptul de consum al omului sau gestiunea pieselor din Service Desk → Configurare.

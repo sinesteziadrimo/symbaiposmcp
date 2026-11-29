@@ -29,7 +29,7 @@ Citește și ghidul viu: `citeste_instructiuni_agent(subiect: "service_desk")` �
 
 ## Rolurile prestabilite (firma care trăiește din suport)
 
-Se creează din **Personal → Roluri** (apar singure la unitățile cu tipul de servicii „Suport IT”, ales în Branduri & Locații → Domeniu) sau prin asistent: `plan_location_roles` (activitatea `service_desk`) și apoi rolurile alese. Rolurile se pot ajusta după creare.
+Se creează din **Personal → Roluri** (apar singure la unitățile cu activitatea „Prestator servicii” și tipul de servicii „Suport IT”, alese de firmă în Setări → General → „Activitatea fiecărei unități” ori prin asistent: `set_unit_activity` cu activitatea `prestator_servicii` și tipServicii `it`) sau prin asistent: `plan_location_roles` (activitatea `service_desk`) și apoi rolurile alese. Rolurile se pot ajusta după creare.
 
 | Rol | Ce vede | Ce poate schimba | Ce NU poate |
 |---|---|---|---|
