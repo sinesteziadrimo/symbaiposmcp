@@ -1,0 +1,29 @@
+{
+  "name": "symbai-roluri",
+  "version": "0.1.0",
+  "description": "Claude Code făcut pentru omul care lucrează în Symbai: șase moduri de lucru (Manager, Marketing, Service, Vânzări, Operațional, Contabil), fiecare cu panoul, cifrele, listele și scurtăturile lui. Modul se alege singur după rolul din Symbai și se schimbă cu /rol sau din Symbai Connect.",
+  "author": {
+    "name": "Symbai",
+    "email": "support@symbai.app"
+  },
+  "homepage": "https://github.com/sinesteziadrimo/symbaimemory#readme",
+  "repository": "https://github.com/sinesteziadrimo/symbaimemory",
+  "license": "MIT",
+  "keywords": ["symbai", "roluri", "manager", "marketing", "service desk", "crm", "operational", "contabil", "panou"],
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "rol": {
+      "type": "string",
+      "title": "Modul de lucru",
+      "description": "Cum arată și ce pune în față Claude Code. „auto” îl alege după rolul tău din Symbai.",
+      "default": "auto",
+      "options": ["auto", "manager", "marketing", "service", "vanzari", "operational", "contabil"]
+    },
+    "culoare": {
+      "type": "boolean",
+      "title": "Culoarea modului",
+      "description": "Dă aplicației culoarea modului ales (în aplicația de pe calculator și pe telefon).",
+      "default": true
+    }
+  }
+}
