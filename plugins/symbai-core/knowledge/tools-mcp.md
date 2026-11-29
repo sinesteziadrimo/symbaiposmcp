@@ -6,6 +6,8 @@
 
 **Concurența pe livrări (Glovo/Wolt/Bolt Food + Google Maps):** [ghidul](../skills/analizeaza-concurenta/SKILL.md). Citire: `competitor_intel_context`, `competitor_intel_report`, `competitor_intel_reports`, `competitor_intel_search`, `competitor_intel_recommend_promotions` (promoțiile concrete recomandate din concurență și marja ta). Pornește un raport: `competitor_intel_run`. Lista urmăriților, cu dreptul de administrare a canalelor: `competitor_intel_watch_add`, `competitor_intel_watch_remove`. Raportul arată ce e public în aplicații, nu vânzările concurenților.
 
+**Profitul pe produs și împărțirea costurilor pe produse și clienți:** [ghidul](setari-pnl.md) (secțiunea „Costul complet pe produs”). Citire: `get_product_pnl` (profitul fiecărui produs), `explain_product_cost` (din ce e făcut costul unui produs), `get_pnl_labor_groups` (cum se împarte costul cu oamenii), `get_pnl_cost_groups` (cum se împart curentul, chiria, transportul, marketingul, amortizarea). Schimbare, cu acordul omului: `configure_pnl_labor_groups`, `configure_pnl_cost_groups` — primul apel arată efectul pe produse, fără să salveze. Verifică disponibilitatea în conexiunea live.
+
 **Produse și vânzări:** [ghidul de căutare completă](cautare-produse-si-vanzari.md). `search_products_db` identifică produsele; `vanzari_produse` măsoară vânzările cerute fără limita top 50. Ambele au paginare și funcționează cu modulele de citire potrivite, fără SQL/read_all. Verifică schema live înainte de parametri noi.
 
 **Furnizori, facturi, comenzi, stoc, rețete și persoane:** [alegerea uneltei și citirea tuturor paginilor](cautare-si-citire-completa.md). Caută întâi cu unealta de citire a entității; verifică identitatea, filtrele, paginarea și starea completă a răspunsului.

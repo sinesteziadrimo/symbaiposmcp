@@ -51,6 +51,39 @@ Prin MCP, citești cu `get_weekday_pnl`, configurezi o regulă cu `configure_pnl
 ### Tab-ul KPI (pagina `/reports/pnl-kpi`)
 KPI-uri editabile cu **constructor de formulă**: agregare (sumă/medie/min/max), numărare, sau raport A÷B × multiplicator, cu filtre. Setezi praguri și direcția trendului, și **previzualizezi** valoarea înainte să salvezi. Sistemul are și o serie de indicatori „wow" gata făcuți (ADR/RevPAR/GOPPAR la hotel, GMROI/rotație stoc la retail, ROAS la marketing, prime cost, menu engineering, profit pe scaun, no-show etc.) — vin cu template-ul de industrie.
 
+## Costul complet pe produs — cum ajung pe produse oamenii și restul cheltuielilor
+
+Profitul pe produs (și pe client) nu scade doar materia primă. Fiecare produs poartă și o parte din **costul cu oamenii** și din **restul cheltuielilor** firmei: curent, chirie, transport, marketing, amortizare. Totalurile din P&L rămân aceleași; se alege doar **cum se împart** între produse și clienți. Fără nicio setare, fiecare cheltuială se împarte cu o cheie generală, aceeași pentru toate produsele: curentul cade la fel pe produsul copt și pe marfa revândută, iar transportul la un singur client pe toți clienții. Două tab-uri din **Setări → Setări P&L** îi dau proprietarului controlul.
+
+### Tab-ul „Manoperă pe produse” (și în Personal → Manoperă pe produse)
+- Faci **grupe de manoperă**: ce fel de muncă e (lucrează la produs, susține producția, depozit și livrare, vânzări, birouri) și **după ce** își împarte costul pe produse: timpul de fabricație din fluxuri (în zonele grupei), cantitatea, kilogramele, materia primă, venitul sau manopera directă a produsului.
+- Pui oamenii pe grupe prin reguli: pe departament, funcție, rol, echipă sau om cu om. Un om poate fi împărțit cu procente; mutarea „de la data” păstrează lunile dinainte.
+- Pagina propune singură grupe de pornire din departamentele, echipele și turele existente.
+- Jos vezi manopera pe fiecare produs în trei coloane: fără grupe, salvat acum, cu setările de pe ecran. Nimic nu se schimbă în raport până la „Salvează”.
+
+### Tab-ul „Cheltuieli pe produse”
+- Sus: fiecare secțiune din P&L (utilități, mentenanță, cheltuieli operaționale directe, chirii, asigurări, marketing, administrativ, amortizare, financiare, taxe, pierderi din stoc), cu categoriile, furnizorii și facturile lunii și **cheia cu care se împarte acum**.
+- „Schimbă” pe orice rând pune o secțiune, o categorie, un furnizor sau **o singură factură** pe o **grupă de cheltuieli**. Regula cea mai precisă câștigă: factura bate furnizorul, furnizorul bate categoria, categoria bate secțiunea.
+- Grupa spune patru lucruri: după ce se împarte (timp de fabricație, cantitate, kilograme, materie primă, venit, manopera produsului), **pe ce produse** cade (toate, doar cele fabricate, anumite tipuri, categorii sau produse), **pe ce clienți** (de exemplu serviciile plătite unui lanț de magazine doar pe vânzările către el) și **„consum diferit”** (unele produse sau unii clienți cântăresc de mai multe ori: produsele coapte de două ori iau de 2 ori mai mult curent).
+- O cheltuială poate merge pe mai multe grupe, cu procente. Ce nu e pus pe nicio grupă rămâne împărțit ca înainte.
+- Jos: cât cade pe fiecare produs (fără grupe, salvat acum, cu setările de pe ecran) și, când o grupă e pe clienți, cât cade pe fiecare client.
+
+### Cum îl ghidezi pe proprietar
+1. Citește starea: `get_pnl_cost_groups` (restul cheltuielilor) și `get_pnl_labor_groups` (manopera). Spune-i în lei care cheltuieli sunt mari și cu ce cheie se împart acum.
+2. Întreabă unde împărțirea nu seamănă cu realitatea: „curentul e mai ales la cuptoare?”, „transportul e la fel la toți clienții?”, „birourile lucrează pentru toate produsele?”.
+3. Propune grupa și arată efectul pe 3–5 produse, în lei pe bucată. Uneltele de configurare (`configure_pnl_cost_groups`, `configure_pnl_labor_groups`) întorc întâi efectul, fără să salveze.
+4. Salvează abia după ce omul spune „da”. Apoi spune unde se vede: raportul de profit pe produs și cel pe client.
+
+Vorbește cu numele omului, nu cu coduri: furnizorul („PPC”), numărul de pe factură, categoria de cheltuieli („transport”), clientul, produsul („tort” ia toate torturile vândute), zona de producție. Uneltele le recunosc și spun ce au înțeles. Când un nume se potrivește cu mai multe (două facturi cu același număr la furnizori diferiți, doi furnizori cu „transport” în nume), primești variantele: **întreabă omul care**, nu alege tu. O factură din altă lună decât cea privită se găsește tot după numărul ei.
+
+### Capcane de operare
+- Cheia „kilograme” cere **greutatea netă pe fișa produsului**. Fără ea, împărțirea cade pe cantitate (o cutie mică ia cât un tort de 1 kg). Spune ce lipsește; nu prezenta cifra drept sigură.
+- Cheia „timp de fabricație” cere **fluxuri de producție** cu timpi. Produsele fără timp primesc o medie.
+- O categorie ca „Transport și deplasări” poate amesteca livrarea cu deplasările (avion, hotel). Lasă furnizorii de deplasări pe cheia generală; regula se pune pe furnizor, nu pe toată categoria.
+- Împărțirea schimbă doar profitul pe produs și pe client. P&L-ul total, contabilitatea și stocul nu se ating, deci „am schimbat grupele și profitul firmei e același” este corect.
+- **Diferențele de inventar** (lipsuri și plusuri la numărătoare) stau pe produsul la care s-au găsit. Nu se mută cu grupele de cheltuieli; se lămuresc la inventar.
+- Transportul sau reducerea de pe o **factură de marfă**, trecute în costul de achiziție al produselor de pe ea, sunt alt lucru (se fac la recepție) și schimbă costul din stoc.
+
 ## Cum configurez P&L-ul „exact cum vrea clientul" — rețeta
 
 1. Setez domeniile de business (*Setări → General*).
@@ -58,9 +91,10 @@ KPI-uri editabile cu **constructor de formulă**: agregare (sumă/medie/min/max)
 3. Mă asigur că **fiecare tip de produs e pe categoria P&L corectă** (asta schimbă efectiv ce vede clientul în raport).
 4. În mod avansat, **leg conturile OpEx** de categorii, ca facturile de chirie/utilități/marketing să cadă pe linia bună.
 5. Pentru decizii de program, setez **repartizarea pe zile** (personal din ture, utilități după încasări, chirie egal calendaristic, costuri weekend pe zilele corecte).
-6. Setez **pragurile** după așteptările lui.
-7. Adaug grupări/KPI personalizate la dorință.
-8. (opțional) salvez un P&L de referință și-i adaug cheltuielile din afara sistemului.
+6. Dacă urmărește profitul pe produs sau pe client, stabilesc cu el **cum se împart oamenii și restul cheltuielilor** (tab-urile „Manoperă pe produse” și „Cheltuieli pe produse”, vezi secțiunea de mai sus).
+7. Setez **pragurile** după așteptările lui.
+8. Adaug grupări/KPI personalizate la dorință.
+9. (opțional) salvez un P&L de referință și-i adaug cheltuielile din afara sistemului.
 
 ## Food Cost REAL — „cât mă costă DE FAPT marfa, pe banii chiar încasați"
 
@@ -116,6 +150,7 @@ Export PDF / Excel atât pentru raportul live cât și pentru snapshot.
 **Prin conexiune (MCP) — citire și configurare P&L:**
 - **Citire/explicare:** `get_pnl` (P&L complet cu semafor), `get_weekday_pnl` (profit pe zilele săptămânii), `get_product_pnl` (profit pe produs/SKU + pierderi + reconciliere), `list_delivery_pnl_segments` + `get_delivery_pnl` (profit pe livrări segmentate), `compare_pnl_periods` (perioade + profit bridge), `get_pnl_config` (cum e configurat), `list_pnl_kpis` (KPI live), `list_pnl_snapshots` / `get_pnl_snapshot`.
 - **Configurare:** `apply_pnl_industry_template` (template de industrie — primul pas pt. client nou), `set_pnl_thresholds` (praguri semafor), `configure_pnl_display` (vizibilitatea cardului Food Cost REAL: auto/on/off + panourile de tag), `create_pnl_category`, `configure_pnl_revenue_grouping`, `configure_pnl_day_allocation` (reguli pentru P&L pe zile), `add_pnl_manual_day_expense` (costuri manuale pe zile).
+- **Împărțirea costurilor pe produse și pe clienți:** `get_pnl_labor_groups` / `configure_pnl_labor_groups` (costul cu oamenii), `get_pnl_cost_groups` / `configure_pnl_cost_groups` (curent, chirie, transport, marketing, amortizare și celelalte), `explain_product_cost` (din ce e făcut costul unui produs: materie primă, oameni, restul cheltuielilor). Configurările arată întâi efectul pe produse și salvează doar cu acordul omului. Citește schema lor cu `cauta_tool` înainte de apel.
 - **Închidere de lună:** `create_pnl_snapshot` (îngheață raportul), `add_pnl_snapshot_adjustment` (adaugă o cheltuială/venit suplimentar pe snapshot).
 - **Clasificarea (manela):** `create_product_type`, `update_product_type`, `update_product_type_accounts_per_unit` — leagă tipurile de produs la categorii (ce decide unde cad banii). Plus `raport_vanzari`, `analyze_food_costs`, `get_accounting_overview`, `execute_sql_query` (read-only).
 
@@ -125,6 +160,9 @@ Export PDF / Excel atât pentru raportul live cât și pentru snapshot.
 
 - **„O cheltuială apare la «Nealocate» în P&L"** — tipul de produs de pe acea factură nu e legat de nicio categorie P&L, sau contul nu e mapat. Repari în *Conturi pe Tip Produs* (legi tipul de categorie) sau în mod avansat legi contul de o categorie.
 - **„Vânzarea unui produs cade pe secțiunea greșită"** — schimbă tipul de produs sau reasignează tipul la categoria corectă (tab Categorii P&L). E reversibil, nu pierzi date.
+- **„De ce are produsul X regie sau manoperă așa mare?"** — vezi întâi din ce e făcut costul lui (`explain_product_cost`), apoi cheia cu care se împarte cheltuiala (`get_pnl_cost_groups`, `get_pnl_labor_groups`). De multe ori e cheia generală: aceeași pentru toate produsele, deși produsul nu folosește cuptorul sau nu merge la clientul scump de livrat. Se schimbă din tab-urile „Cheltuieli pe produse” și „Manoperă pe produse”.
+- **„Vreau ca o factură (transport, taxa unui lanț de magazine) să apară doar la un client sau la anumite produse"** — tab „Cheltuieli pe produse” → „Schimbă” pe factură sau pe furnizor → o grupă care cade doar pe acel client ori pe acele produse. Totalul din P&L rămâne același.
+- **„Am schimbat împărțirea și profitul firmei e la fel"** — așa trebuie: se mută doar cât poartă fiecare produs și fiecare client, nu totalul.
 - **„De ce nu se schimbă cifrele din P&L-ul salvat?"** — snapshot-ul e înghețat intenționat; modifici doar prin ajustări manuale. Pentru date la zi folosește `/reports/pnl`.
 - **„Vreau să adaug o cheltuială care nu e în sistem (ex. contabilul, o reparație plătită cash)"** — salvează P&L-ul lunii și adaugă-o ca *cheltuială suplimentară* pe categoria potrivită; profitul net se recalculează fără să atingi datele reale.
 - **„Categoria «Venituri/Food cost pe Categorie Produs» nu e categoria mea de meniu"** — corect, acolo gruparea e pe **zona de stocare** a produsului, nu pe categoria de meniu; „Necategorizat" = produse fără zonă de stocare.
