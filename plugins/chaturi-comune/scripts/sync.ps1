@@ -3,7 +3,8 @@
 # lists all of them.
 #
 # The app keeps one folder per account and organization:
-#   %APPDATA%\Claude\claude-code-sessions\<account>\<org>\local_<id>.json
+#   %LOCALAPPDATA%\Claude-Data\<package>\claude-code-sessions\<account>\<org>\local_<id>.json
+#   (until 28.11.2026: %APPDATA%\Claude\claude-code-sessions)
 # Those files are only the sidebar entries; the conversations themselves are
 # in %USERPROFILE%\.claude\projects, shared by every account of this Windows
 # user. Copies keep the source's modification time, so the newest copy of a
@@ -25,7 +26,7 @@
 
 [CmdletBinding()]
 param(
-    [string]$Root = (Join-Path $env:APPDATA 'Claude\claude-code-sessions'),
+    [string]$Root = '',
     [string]$Projects = (Join-Path $env:USERPROFILE '.claude\projects'),
     [string]$StateDir = (Join-Path $env:USERPROFILE '.claude\chaturi-comune'),
     [switch]$DryRun
@@ -82,8 +83,37 @@ if (-not $lock) {
 }
 
 try {
-    if (-not (Test-Path -LiteralPath $Root)) {
-        Write-Result @{ ok = $true; added = 0; updated = 0; accounts = @(); note = 'no-sessions-folder' }
+    # Where the app keeps the lists. On 28.11.2026 it moved its data from
+    # %APPDATA%\Claude to %LOCALAPPDATA%\Claude-Data\<package>; older and MSIX
+    # installs still use the other places. With several, the newest one is the
+    # one the app writes now.
+    $checked = @($Root)
+    if (-not $Root) {
+        $local = if ($env:LOCALAPPDATA) { $env:LOCALAPPDATA } else { Join-Path $env:USERPROFILE 'AppData\Local' }
+        $candidates = New-Object System.Collections.ArrayList
+        foreach ($dataDir in @(Get-ChildItem -LiteralPath (Join-Path $local 'Claude-Data') -Directory -ErrorAction SilentlyContinue)) {
+            [void]$candidates.Add((Join-Path $dataDir.FullName 'claude-code-sessions'))
+        }
+        if ($env:APPDATA) { [void]$candidates.Add((Join-Path $env:APPDATA 'Claude\claude-code-sessions')) }
+        foreach ($package in @(Get-ChildItem -LiteralPath (Join-Path $local 'Packages') -Directory -Filter 'Claude_*' -ErrorAction SilentlyContinue)) {
+            [void]$candidates.Add((Join-Path $package.FullName 'LocalCache\Roaming\Claude\claude-code-sessions'))
+        }
+        $checked = @($candidates)
+        $found = @($candidates | Where-Object { Test-Path -LiteralPath $_ -PathType Container } |
+            ForEach-Object { Get-Item -LiteralPath $_ })
+        if ($found.Count -gt 0) {
+            # A folder's own time changes only when an account folder is added,
+            # so compare the newest chat list file under each.
+            $Root = ($found | Sort-Object {
+                $latest = Get-ChildItem -LiteralPath $_.FullName -Recurse -File -Filter 'local_*.json' -ErrorAction SilentlyContinue |
+                    Sort-Object LastWriteTimeUtc -Descending | Select-Object -First 1
+                if ($latest) { $latest.LastWriteTimeUtc } else { $_.LastWriteTimeUtc }
+            } -Descending | Select-Object -First 1).FullName
+        }
+    }
+    if (-not $Root -or -not (Test-Path -LiteralPath $Root)) {
+        Write-Result @{ ok = $false; added = 0; updated = 0; accounts = @(); note = 'no-sessions-folder'
+            errors = @("Nu am gasit lista de chat-uri a aplicatiei Claude. Am cautat in:$($checked -join '; ')") }
         exit 0
     }
 
