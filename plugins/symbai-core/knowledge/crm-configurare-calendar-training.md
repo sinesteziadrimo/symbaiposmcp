@@ -73,9 +73,9 @@ Staff poate trimite linkul de programare și linkul de plată al produselor sau 
 
 Întâlnirile confirmate pot genera o notificare Staff pentru fiecare gazdă cu 15 minute înainte. Sunt respectate permisiunile, brandul și preferințele de notificare. Deschiderea notificării duce la ziua întâlnirii; dacă brandul activ este diferit, utilizatorul trebuie să îl selecteze. Notificările clientului pe email rămân configurate separat în tipul întâlnirii. Verifică versiunea și disponibilitatea live înainte să promiți că funcțiile sunt instalate.
 
-## Cursuri online în Materiale
+## Cursurile echipei (în Academie)
 
-Pentru cursuri cu lecții text/video, creare, editare, reordonare, publicare, ștergere și progres personal/al echipei folosește [Cursuri online în CRM](crm-cursuri-online.md). Instrumentele `list_crm_courses`, `create_crm_course` și editările punctuale de lecții sunt distincte de fișierele bibliotecii. Academia de training (probe, prag de promovare, voce) a fost retrasă: instruirea echipei se face cu aceste cursuri. Verifică disponibilitatea live.
+Cursurile cu lecții text/video nu mai sunt în CRM: sunt în Academia firmei. Pentru creare, editare, reordonare, publicare, ștergere și progres folosește [Cursurile firmei în Academie](academia-cursuri-firmei.md) (`list_academy_courses`, `save_academy_course` și editările punctuale de lecții). Fișierele din CRM → Materiale rămân în CRM. Academia de training (probe, prag de promovare, voce) a fost retrasă: instruirea echipei se face cu aceste cursuri. Verifică disponibilitatea live.
 
 ## Citire completă și reluare sigură
 

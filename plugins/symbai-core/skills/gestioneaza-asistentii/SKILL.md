@@ -15,7 +15,7 @@ Acest skill este pentru chatul proprietarului care administrează asistenți. Î
 
 ## Instruirea echipei de vânzări
 
-Academia de training din CRM (probe, prag de promovare, voce) a fost retrasă. Pentru materiale de instruire folosește cursurile online din CRM (`list_crm_courses`, `get_crm_course`, `create_crm_course`): [ghidul cursurilor](../../knowledge/crm-cursuri-online.md) și skill-ul [gestioneaza-crm](../gestioneaza-crm/SKILL.md). Dreptul de editare a agenților AI nu înseamnă drept de administrare a oamenilor.
+Academia de training din CRM (probe, prag de promovare, voce) a fost retrasă. Pentru materiale de instruire folosește cursurile firmei din Academie (`list_academy_courses`, `get_academy_course`, `save_academy_course`): [ghidul cursurilor](../../knowledge/academia-cursuri-firmei.md) și skill-ul [gestioneaza-crm](../gestioneaza-crm/SKILL.md). Dreptul de editare a agenților AI nu înseamnă drept de administrare a oamenilor.
 
 ## Contabilitate primară, documente și ingrediente lipsă
 

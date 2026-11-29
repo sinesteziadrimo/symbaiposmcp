@@ -1,6 +1,6 @@
 # Claude Code + MCP Symbai — Model De Operare
 
-Pentru cursuri online în CRM, lecții text/video, editări, ștergeri și progres, citește [Cursuri online în CRM](crm-cursuri-online.md). Folosește schema instrumentelor live, revizia cursului și operații stabile la retry.
+Pentru cursurile firmei din Academie (fostele cursuri online din CRM), lecții text/video, editări, ștergeri și progres, citește [Cursurile firmei în Academie](academia-cursuri-firmei.md). Folosește schema instrumentelor live, revizia cursului și operații stabile la retry.
 
 Pentru webinarii (înscriere, sesiuni, echipă, asistentul Sym în chat și transmisie pe YouTube/Facebook/TikTok/Instagram/LinkedIn), citește [Webinarii în CRM](crm-webinarii.md). Cheile de transmisie se introduc doar în CRM, nu prin MCP.
 
