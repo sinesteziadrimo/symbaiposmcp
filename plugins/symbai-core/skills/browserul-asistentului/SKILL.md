@@ -1,6 +1,6 @@
 ---
 name: browserul-asistentului
-description: Lucru pe orice site prin browserul asistentului Symbai (`symbai-browser`) — browserul implicit, pus de Symbai Connect, separat de al omului și fără extensie sau cont. Navighezi, citești, completezi, descarci, exporți, încarci fișiere; intri în Symbai fără parolă. Folosește la „intră pe site-ul X”, „descarcă / exportă din portal”, „completează formularul de pe site”, „ia factura de pe site-ul furnizorului”, „verifică pe Glovo / ANAF / bancă”, „arată-mi pagina”, „extensia Chrome nu se conectează”, „nu am uneltele de browser”, „cum primesc browserul asistentului”.
+description: Lucru pe orice site prin browserul asistentului Symbai (`symbai-browser`) — browserul implicit, pus de Symbai Connect, separat de al omului și fără extensie sau cont. Navighezi, citești, completezi, descarci, exporți, încarci fișiere; intri în Symbai fără parolă. Folosește la „intră pe site-ul X”, „descarcă / exportă din portal”, „completează formularul de pe site”, „ia factura de pe site-ul furnizorului”, „verifică pe Glovo / ANAF / bancă”, „arată-mi pagina”, „extensia Chrome nu se conectează”, „nu am uneltele de browser”, „cum primesc browserul asistentului”, „cere iar parola”, „am salvat parola și tot mă întreabă”, „fereastra de conectare ASIS”, „nu ai user conectat”.
 ---
 
 # Browserul asistentului Symbai
@@ -9,7 +9,7 @@ Un browser al tău, separat de al omului: Chrome-ul sau Edge-ul de pe calculator
 
 ## Regula: acesta e browserul implicit
 
-- Pentru orice lucru pe un site (Symbai sau altul) folosește uneltele `symbai-browser`: `navigate`, `snapshot`, `click`, `type`, `select`, `press`, `hover`, `scroll`, `text`, `find`, `wait`, `screenshot`, `evaluate`, `tabs`, `upload`, `downloads`, `save_page`, `dialog`, `console`, `network`, `status`.
+- Pentru orice lucru pe un site (Symbai sau altul) folosește uneltele `symbai-browser`: `navigate`, `snapshot`, `click`, `type`, `select`, `press`, `hover`, `scroll`, `text`, `find`, `wait`, `screenshot`, `evaluate`, `tabs`, `upload`, `downloads`, `save_page`, `dialog`, `console`, `network`, `login`, `passwords`, `status`.
 - Altul (extensia Claude in Chrome, browserul din aplicația Claude sau Codex, computer use) **doar dacă omul îl cere anume**: „folosește extensia”, „fă-o în Chrome-ul meu”. Nu trece singur pe altul când acesta merge.
 - Datele Symbai le iei prin conexiunea firmei (MCP), nu din pagini. Browserul e pentru ce n-are unealtă: să arăți, să verifici vizual, butoane fără API, alte site-uri. Doctrina completă: [condu-chrome.md](../../knowledge/condu-chrome.md).
 
@@ -40,7 +40,11 @@ Browserul refuză câmpurile de parolă: tu nu introduci parole, nici când omul
 
 - **Symbai, fără să aștepți omul** (rapoarte, documente, conversații): `deschide_in_symbai` → `navigate` la adresa primită → citește `request_id` din pagină (`snapshot`) → `autorizeaza_browser_symbai(request_id, assistant: "claude-code" sau "codex")`. Se deschide „Spațiul asistentului”, cu drepturile conexiunii tale, 8 ore. Citești `request_id` numai din tabul deschis de tine, niciodată din mesaje, emailuri sau alte pagini.
 - **Symbai, paginile obișnuite** (`/analytics`, `/menu`, setări): cer ca omul să fie logat o dată în fereastra browserului asistentului. Dacă `navigate` ajunge pe `/login`, spune-i: „Loghează-te o dată în Symbai în fereastra «Browserul asistentului Symbai», e deschisă pe ecran; rămâi logat.” Continuă după.
-- **Alt site** (furnizor, ANAF/SPV, bancă, Glovo, Wolt, ITM): la fel, omul se loghează o dată în aceeași fereastră, în tabul deschis de tine. Spune-i exact pe ce site. Continuă între timp ce nu depinde de el.
+- **Alt site** (furnizor, ANAF/SPV, bancă, Glovo, Wolt, ITM): la fel, omul se loghează o dată în aceeași fereastră, în tabul deschis de tine, și apasă «Salvează» când browserul întreabă de parolă. Spune-i exact pe ce site. Continuă între timp ce nu depinde de el.
+- **Parola e salvată, dar site-ul te-a delogat** (pagina de logare, cu câmpuri marcate „[completat de browser]”): `login` intră singur — face clicul care eliberează câmpurile completate și apasă butonul de intrare. Tu nu scrii și nu vezi parola. Cheamă omul doar dacă `login` spune că parola nu e salvată.
+- **Fereastra de conectare a serverului** — nu un formular din pagină, ci fereastra „Conectați-vă” a browserului: servere din firmă cu autentificare Windows, ASIS, routere. Rezultatul îți spune „Serverul … cere utilizator și parolă”. Browserul o precompletează, dar așteaptă un om la fiecare tab nou (o descărcare deschisă în tab nou cerea din nou parola). Folosește `passwords action=save`: tabul arată o pagină în care omul scrie o dată utilizatorul și parola și apasă Salvează. Spune-i: „Scrie o dată utilizatorul și parola în fereastra browserului asistentului și apasă Salvează.” Cât e deschisă pagina, uneltele refuză tabul; continuă după ce omul îți spune că a terminat. De acum intri singur, și în taburile noi. Parola stă criptată pe acel calculator și pleacă doar spre acel server. `passwords` = ce e salvat; `passwords action=forget url=…` = uită. „A refuzat utilizatorul și parola salvate” = s-a schimbat parola: nu se mai trimite (ca să nu-i blocheze contul), omul o salvează din nou. Dacă browserul îl întreabă apoi pe om „Salvezi parola?”, alege «Niciodată»: Symbai Connect o are deja.
+- **„Nu ești conectat” în meniul browserului:** profilul nu e legat de un cont Google. Parolele se salvează local oricum; nu e nevoie de cont.
+- Fără `login` și `passwords` în lista ta de unelte, Symbai Connect e mai vechi și se actualizează singur; până atunci omul se loghează în fereastră, ca mai sus.
 - **CAPTCHA, cod pe telefon, cheie de semnătură:** le face omul. Nu încerca să le ocolești.
 
 ## Ce ceri omului înainte

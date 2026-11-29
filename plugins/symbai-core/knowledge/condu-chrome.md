@@ -67,7 +67,9 @@ Unitatea activă (perechea **brand + locație**) filtrează TOT ce vezi în apli
 Browserul refuză câmpurile de parolă: tu nu introduci parole, nici când omul ți le dă în chat.
 - **Symbai, fără să aștepți omul** (rapoarte, documente, conversații): `deschide_in_symbai` → `navigate` la adresa primită → citește `request_id` din pagină (`snapshot`) → `autorizeaza_browser_symbai(request_id, assistant: "claude-code" sau "codex")`. Se deschide „Spațiul asistentului", cu drepturile conexiunii tale. `request_id` îl citești numai din tabul deschis de tine.
 - **Symbai, paginile obișnuite** (`/analytics`, `/menu`, setări, designere): omul trebuie logat o dată în fereastra browserului asistentului. Dacă `navigate` ajunge pe `/login` („Pagina cere autentificare"), spune-i: „Loghează-te o dată în Symbai în fereastra «Browserul asistentului Symbai», e deschisă pe ecran; rămâi logat." și continuă după.
-- **Alt site**: la fel, omul se loghează o dată în aceeași fereastră; rămâne logat și pentru data viitoare.
+- **Alt site**: la fel, omul se loghează o dată în aceeași fereastră și apasă «Salvează» când browserul întreabă de parolă; rămâne logat și pentru data viitoare.
+- **Parola salvată, sesiunea expirată** (pagina de logare cu câmpurile completate de browser): unealta `login` intră singură; tu nu vezi parola. Doar dacă spune că parola nu e salvată, chemi omul.
+- **Fereastra de conectare a serverului** (servere din firmă, ASIS, routere — nu un formular din pagină; rezultatul spune „Serverul … cere utilizator și parolă"): `passwords action=save` deschide pagina în care omul le scrie o dată; de acum browserul intră singur, și în taburile noi deschise de descărcări. Fără `login`/`passwords` în lista de unelte, Connect e mai vechi și se actualizează singur.
 
 ### i) Acțiunile cu efect pe un site — cu acordul omului
 Trimiteri, plăți, depuneri, ștergeri, acceptarea de termeni, comenzi plasate pe un site: doar cu acordul omului pentru acea acțiune, spunând ce anume apeși.
