@@ -1,6 +1,6 @@
 ---
 name: gestioneaza-crm
-description: CRM-ul de vânzări — pipeline lead-uri/deal-uri, activități, oferte comerciale cu variante, configurare pe vertical, rezervări, evenimente, jocuri/atracții. Calendare de vânzări stil Calendly, Symbai Meet, Head of Sales/Team Leader, materiale, cursuri online cu lecții text/video și progres. La „configurează-mi CRM-ul", „pipeline de vânzări", „adaugă lead/deal", „fă/arată oferta clientului", „organizează o petrecere/eveniment", „de ce nu văd pagina CRM".
+description: CRM-ul de vânzări — pipeline lead-uri/deal-uri, activități, oferte comerciale cu variante, configurare pe vertical, rezervări, evenimente, jocuri/atracții. Calendare de vânzări stil Calendly, Symbai Meet, Head of Sales/Team Leader, materiale, cursuri online cu lecții text/video și progres. Oferte cerute la furnizori (prețuri pentru revânzare, cu comparație) și fișa unică a clientului, cu tot ce i s-a trimis. La „configurează-mi CRM-ul", „pipeline de vânzări", „adaugă lead/deal", „fă/arată oferta clientului", „organizează o petrecere/eveniment", „de ce nu văd pagina CRM", „cere ofertă de la furnizor", „ce furnizor a răspuns", „compară ofertele furnizorilor", „ce i-am trimis clientului X".
 ---
 
 # Gestionează CRM-ul de vânzări — pipeline, configurare, rezervări, evenimente & jocuri
@@ -55,6 +55,19 @@ Preferă instrumentele din [ghidul de configurare](../../knowledge/crm-configura
 10. **Emitentul de pe ofertă** (FURNIZOR) vine din Setări → Organizație și se poate corecta doar pe ciornă (`partyDetails.issuer` în `update_sales_quote_draft`). Dacă diferă de modelul clientului (altă firmă/CUI), întreabă care e corect înainte de trimitere; nu schimba Setările firmei pentru o singură ofertă.
 11. **Verifică înainte de trimitere**: `get_sales_quote_pdf` (sau **Previzualizează** în interfață) și confirmă cu utilizatorul totalul, emitentul și anexa. Nimic din pașii de mai sus nu trimite oferta.
 12. **„Următorul pas” este o acțiune**, nu întrebarea utilizatorului: scrie-l ca verb concret („Trimit oferta revizuită clientului”), cu termen. Întrebările lui le răspunzi în chat; nu le salva ca task.
+
+### Oferte cerute la furnizori (revânzare) și fișa clientului
+
+Firma care revinde sau integrează cere întâi prețuri de la furnizori, apoi își face oferta către client. În aplicație: `/sales-crm` → **Oferte furnizori** (și cardul „Oferte cerute la furnizori” din oportunitate).
+
+1. **„Cere ofertă de la furnizorul X pentru oportunitatea Y.”** `save_supplier_price_request` face **ciorna**: ce ceri, furnizorul (din listă sau scris de mână), liniile, până când ai nevoie de răspuns, oportunitatea. Arată-i omului ciorna; cererea pleacă spre furnizor din aplicație (email) sau o trimite omul, apoi `set_supplier_price_request_status` → *cerută*. Asistentul nu scrie furnizorului din proprie inițiativă.
+2. **„A răspuns furnizorul: 4.200 lei, valabil până vineri.”** `set_supplier_price_request_status` → *primită*, cu prețul (totalul sau pe linii, fără TVA), valabilitatea, numărul ofertei lor și termenul de livrare.
+3. **„Care e mai ieftin?”** `compare_supplier_price_requests` pe oportunitate: cel mai mic preț pe fiecare linie și cel mai ieftin răspuns dintre cele care acoperă toate liniile. Răspunsurile în monede diferite nu se compară între ele — spune asta, nu converti tu.
+4. **„Mergem cu X.”** `set_supplier_price_request_status` → *acceptată*. Doar marchează alegerea: nu comandă nimic și nu schimbă stocul. Oferta către client o faci tot din oportunitate (pașii de mai sus).
+5. **„Ce întârzie?” / „Ce expiră?”** `list_supplier_price_requests`: cererile fără răspuns după termen și prețurile primite a căror valabilitate a trecut.
+6. **„Cum stăm cu clientul X?” / „Ce i-am trimis?”** `get_service_desk_client_file` și `list_service_desk_client_sent`: fișa unică a clientului, cu oportunitățile, ofertele și tot ce a plecat spre el. Omul de vânzări o primește doar pentru clienții din portofoliul lui.
+
+Fila „Oferte furnizori” e pornită din start la firmele de servicii, construcții și software. La celelalte: Setări → CRM → Vizibilitate, sau `update_crm_configuration` (changes.tabs.supplier_offers), cu acordul omului.
 
 ## (c) Deschide & gestionează o petrecere/eveniment (UI + MCP suport)
 Click pe card → fișa cu taburi (Deal, Sumar, Comunicare, Produse, Personal, Prep & Bucătărie, Producție, Cheltuieli, Contract, Recenzii, BEO, P&L — câte apar depinde de capabilitățile tipului). Fluxul tipic: adaugi **Produse** (meniul) + **Personal** + (pentru parc) **jocuri/atracții** → trimiți **Contractul** la semnat → ceri **Avansul** → în ziua evenimentului printezi **BEO** → vezi **P&L** per eveniment. Mecanica completă (contract e-sign multi-canal, avans, BEO, P&L) → `rezervari-clienti-evenimente.md`. Reguli de capacitate (sloturi/săli/locuri) → tabul „Reguli Capacitate".

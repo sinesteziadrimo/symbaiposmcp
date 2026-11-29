@@ -1,6 +1,6 @@
 ---
 name: gestioneaza-service-desk
-description: Symbai Service Desk pe rolul omului — tichete de suport (incidente și cereri), cozi și termene, răspunsuri către clienți, intervenții la client, incident major, aprobări, probleme și schimbări, bază de cunoștințe, clienți și sedii, proiecte în sprinturi, echipamente și exemplare cu serie, garanția la producător, print și licențe, gardă, configurare și facturarea suportului; plus rolurile prestabilite ale unei firme de suport. La „ce am de făcut azi”, „dă-mi următorul tichet”, „deschide un tichet”, „răspunde-i clientului”, „cine e de gardă”, „programează o intervenție”, „ce am de aprobat”, „unde e aparatul cu seria X”, „cum stăm cu clientul X”, „pune-l pe X în echipă”, „ce avem de facturat pe suport”, „fă rolurile pentru service desk”.
+description: Symbai Service Desk pe rolul omului — tichete de suport, cozi și termene, răspunsuri către clienți, intervenții la client, incident major, aprobări, probleme și schimbări, cunoștințe, clienți și sedii, proiecte, echipamente și exemplare cu serie, garanția la producător, print și licențe, gardă, configurare, facturarea suportului și rolurile prestabilite. Plus zona Implementare și fișa unică a clientului: planul proiectelor, procese-verbale de predare, puneri în funcțiune, certificate de garanție, CMR, marfa primită, situații de lucrări, filele zonelor. La „ce am de făcut azi”, „dă-mi următorul tichet”, „deschide un tichet”, „răspunde-i clientului”, „ce am de aprobat”, „unde e aparatul cu seria X”, „cum stăm cu clientul X”, „fă rolurile pentru service desk”, „e în garanție imprimanta de la X”, „ce i-am trimis clientului”, „fă procesul-verbal de predare”, „fă CMR-ul”, „cât s-a executat din deviz”, „ce a venit pentru clientul Y”, „ce proiecte întârzie”, „arată fila Rețea”.
 ---
 
 # Service Desk — lucrezi ca omul conexiunii, cu drepturile lui
@@ -17,6 +17,20 @@ Asistentul face ce poate face omul din ecran, nimic în plus. O unealtă care li
 2. Pentru o întrebare deschisă: `get_service_desk_my_day` (ziua omului) sau `get_service_desk_overview` (situația suportului).
 3. ID-urile de care au nevoie celelalte unelte: echipe, oameni, catalog → `get_service_desk_directory`; client → `search_service_desk_customers`; firmă → `list_service_desk_accounts`.
 
+## Cele trei zone și fișa clientului
+
+Lucrul cu clientul are trei zone: **Vânzare** (CRM), **Implementare** (planul proiectelor, devize, situații de lucrări, marfa primită și actele semnate cu clientul) și **Aftersale** (tichete, intervenții, clienți, cunoștințe, rapoarte). Același client are o singură fișă, din oricare zonă.
+
+- „Cum stăm cu clientul X” → `get_service_desk_client_file`; „ce i-am trimis” → `list_service_desk_client_sent`. Primești doar părțile la care are drept omul.
+- „E în garanție? are mentenanță? ce termen are?” → `get_service_desk_asset_coverage`; răspunde cu propozițiile din rezultat.
+- „Ce proiecte întârzie” → `get_service_desk_planning`; mutarea unei etape → `plan_service_desk_project_item`.
+- Acte pentru client (predare-primire, punere în funcțiune, certificat de garanție, CMR): ciornă cu `save_service_desk_delivery_document` → o arăți → la vorba omului `issue_service_desk_delivery_document` (primește număr, nu se mai schimbă) → `sign_service_desk_delivery_document` când s-a semnat pe hârtie.
+- „Ce a venit pentru clientul Y” → `list_service_desk_receptions`; „marfa asta e pentru Y” → `set_service_desk_reception_client` (nu mișcă stocul).
+- Situații de lucrări: `prepare_service_desk_work_statement` → `save_service_desk_work_statement` → la vorba omului `issue_…` și, după acceptul beneficiarului, `accept_service_desk_work_statement`.
+- Filele zonelor (cu dreptul de setări): `get_work_areas`, `configure_work_area_tabs` — întâi `dryRun`, apoi salvat cu acordul omului. Rețeaua, printul și licențele, mentenanța și echipamentele clienților stau din start în fișa clientului, nu ca file.
+
+Rețetele pas cu pas sunt în `knowledge/service-desk.md` (14–20).
+
 ## Ce face fiecare rol prin asistent
 
 - **Dispecer / Operator Helpdesk** — preia solicitarea și deschide tichetul (`create_service_desk_ticket`), caută în cunoștințe, propune răspunsul și îl trimite cu acordul omului (`reply_service_desk_ticket`), programează intervenții (`schedule_service_desk_visit`), „dă-mi următorul” (`take_next_service_desk_ticket`), notează timpul.
@@ -26,8 +40,8 @@ Asistentul face ce poate face omul din ecran, nimic în plus. O unealtă care li
 - **Aprobator** — `list_service_desk_approvals`, apoi votul lui (`decide_service_desk_change`, `decide_service_desk_request`).
 - **Manager Schimbări și Probleme** — duce schimbarea de la ciornă la încheiere (`transition_service_desk_change`), ține problemele la zi.
 - **Gestionar Echipamente** — registrul, recepția și mutarea exemplarelor cu serie, împrumuturile, garanția la producător, rețeaua clientului.
-- **Manager de Proiect** — backlogul și sprinturile (`save_service_desk_project_item`, `set_service_desk_sprint_state`).
-- **Manager de Cont** — fișa firmei (`get_service_desk_account`), reînnoirile de licențe, devizul din tichet.
+- **Manager de Proiect** — backlogul și sprinturile (`save_service_desk_project_item`, `set_service_desk_sprint_state`), planul pe axa de timp (`get_service_desk_planning`, `plan_service_desk_project_item`), actele de predare și situațiile de lucrări.
+- **Manager de Cont** — fișa clientului (`get_service_desk_client_file`, `list_service_desk_client_sent`), reînnoirile de licențe, devizul din tichet.
 - **Responsabil Contracte și Facturare** — orele și piesele de facturat (`list_service_desk_unbilled`, `mark_service_desk_invoiced`), contractele de suport, situațiile de print (`process_service_desk_print_bill`) și licențele revândute; vede costurile și marjele, dar nu configurează.
 - **Manager / Administrator** — echipe, program, termene, rutare, catalog, gardă și tot ce are facturarea (`list_service_desk_config` și uneltele `save_service_desk_…`).
 - **Observator** — doar citește: situația, rapoartele, clienții.
