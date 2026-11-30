@@ -81,8 +81,17 @@ function Get-NewerModel([string]$current, $models) {
 function Find-ClaudeCli {
     $cli = $env:CLAUDE_CODE_EXECPATH
     if ($cli -and (Test-Path -LiteralPath $cli)) { return $cli }
-    $roots = @(Get-ChildItem (Join-Path $env:LOCALAPPDATA 'Packages') -Directory -Filter 'Claude_*' -ErrorAction SilentlyContinue |
-        ForEach-Object { Join-Path $_.FullName 'LocalCache\Roaming\Claude\claude-code' }) + @(Join-Path $env:APPDATA 'Claude\claude-code')
+    # Since 28.11.2026 the Store app keeps its data (claude-code included) in %LOCALAPPDATA%\Claude-Data\claude_<package>;
+    # the Packages folder keeps only a marker.
+    # Join-Path on an empty variable throws and would skip the PATH fallback below, hence the guards.
+    $roots = @()
+    if ($env:LOCALAPPDATA) {
+        $roots += @(Get-ChildItem (Join-Path $env:LOCALAPPDATA 'Claude-Data') -Directory -Filter 'claude_*' -ErrorAction SilentlyContinue |
+            ForEach-Object { Join-Path $_.FullName 'claude-code' })
+        $roots += @(Get-ChildItem (Join-Path $env:LOCALAPPDATA 'Packages') -Directory -Filter 'Claude_*' -ErrorAction SilentlyContinue |
+            ForEach-Object { Join-Path $_.FullName 'LocalCache\Roaming\Claude\claude-code' })
+    }
+    if ($env:APPDATA) { $roots += @(Join-Path $env:APPDATA 'Claude\claude-code') }
     $found = @($roots | Where-Object { Test-Path -LiteralPath $_ } | ForEach-Object { Get-ChildItem -LiteralPath $_ -Recurse -Filter 'claude.exe' -ErrorAction SilentlyContinue } |
         Sort-Object LastWriteTime -Descending | Select-Object -First 1)
     if ($found.Count) { return $found[0].FullName }

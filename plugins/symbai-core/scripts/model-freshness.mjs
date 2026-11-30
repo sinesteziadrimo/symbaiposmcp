@@ -83,6 +83,12 @@ function findClaudeCli() {
   const own = process.env.CLAUDE_CODE_EXECPATH;
   if (own && fs.existsSync(own)) return own;
   const roots = [];
+  // Din 28.11.2026 aplicația din Microsoft Store își ține datele (și claude-code) în
+  // %LOCALAPPDATA%\Claude-Data\claude_<pachet>; în folderul din Packages rămâne doar un marcaj.
+  try {
+    const data = path.join(process.env.LOCALAPPDATA || "", "Claude-Data");
+    for (const name of fs.readdirSync(data)) if (/^claude_/i.test(name)) roots.push(path.join(data, name, "claude-code"));
+  } catch { /* aplicația nu și-a mutat încă datele */ }
   try {
     const packages = path.join(process.env.LOCALAPPDATA || "", "Packages");
     for (const name of fs.readdirSync(packages)) if (name.startsWith("Claude_")) roots.push(path.join(packages, name, "LocalCache", "Roaming", "Claude", "claude-code"));
