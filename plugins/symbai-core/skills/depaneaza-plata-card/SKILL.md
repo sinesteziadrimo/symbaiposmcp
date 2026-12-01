@@ -55,7 +55,10 @@ După ce încasarea e închisă, telefonul se deblochează la următoarea încer
 Și o **anulare** sau o **rambursare** pe card care n-a primit rezultatul ține nota blocată: banii pot fi deja întorși sau nu. `list_stuck_payments()` le arată (stările „Anulare în curs”, „Rambursare în curs”, „Rambursare incertă”) și spune pasul pentru fiecare:
 
 - **Anulare fără rezultat** → nu interveni și nu încasa nota din nou. În cel mult un sfert de oră plata revine singură la starea de dinainte: dacă devine „incertă”, omul verifică pe terminal și dai verdictul ca mai sus; dacă rămâne „aprobată”, verifică pe bonul terminalului dacă banii s-au întors.
-- **Rambursare fără rezultat** → nu o retrimite. Managerul o închide în **Finanțe → Control Card GP → „Verifică rambursarea GP”** (s-a făcut / nu s-a făcut, cu referința de pe bonul terminalului). Verdictul pe plata incertă nu închide rambursări.
+- **Rambursare fără rezultat** → nu o retrimite. O închizi cu `resolve_uncertain_card_refund(sessionId)`, ca butonul **Finanțe → Control Card GP → „Verifică rambursarea GP”**. Întâi fără `confirm`: vezi suma și ce e de verificat.
+  - **Terminal fizic:** omul caută pe bon sau în istoricul terminalului rambursarea cu referința arătată. Îți spune ce a găsit: s-a făcut (cu numărul tranzacției de pe bon) sau nu există. Trimiți referința citită de el, `verifiedOnTerminal: true` și, cu acordul lui, `confirm: true`.
+  - **GP prin cloud sau telefon:** serverul verifică singur la GP; dacă GP nu are încă rezultatul, nu se schimbă nimic.
+  - Unealta cere un angajat cu drept de rambursare și nu trimite bani. Verdictul pe plata incertă nu închide rambursări.
 
 **Nota s-a schimbat** după ce plata a plecat la terminal (s-a încasat altfel, s-a adăugat un produs, altă sumă): verdictul „încasat” e refuzat fără să se schimbe nimic, iar mesajul spune ce s-a schimbat și suma. Atunci omul caută plata pe terminal; dacă e aprobată, dă banii înapoi din terminal, plata se închide ca neîncasată, iar nota se încasează normal, cu suma ei de acum.
 
