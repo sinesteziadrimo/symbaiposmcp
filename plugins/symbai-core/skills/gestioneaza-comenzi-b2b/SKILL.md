@@ -33,6 +33,7 @@ Pentru fiecare cerere: **(1) tool MCP** care face/citește treaba → **(2) deep
 | „ce produse are contractate clientul / cu ce cod le cere" | `list_b2b_client_products` | `/b2b-orders?tab=catalog` |
 | „corectează prețul/codul/EAN-ul unui produs contractat" | `update_b2b_client_product` | `/b2b-orders?tab=catalog` |
 | „ce comenzi B2B am / pe ce stare / pe client" | `list_b2b_orders` (filtre `clientId`, `status`, `deliveryDate`) | `/b2b-orders?tab=orders` |
+| „ce comenzi întârziate are fabrica” / „comenzile fabricii de la X de săptămâna asta” | `list_b2b_orders` cu `sourceName` (sau `sourceBrandId`+`sourceLocationId`), `dateFrom`/`dateTo`, `lateOrders:true` (active, termen trecut în ora fabricii, fără ieșire din stoc — ca butonul «Comenzi întârziate»). Mai multe unități potrivite → variantele; alege și reia. | Comenzi fabrică |
 | „ce conține comanda X / arată-mi comanda" | `get_b2b_order_items(orderId)` (+ `get_b2b_order_documents` pt. ce pas urmează) | `/b2b-orders?order=<id>` |
 | „ce clienți B2B am" | `list_b2b_clients` | `/b2b-orders?tab=clients` |
 | „cum este configurată rețeaua / ce vine din fabrică, depozit sau furnizor" | `get_b2b_distribution_network_setup` | `/b2b-orders?tab=network` |

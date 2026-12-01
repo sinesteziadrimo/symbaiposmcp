@@ -38,6 +38,7 @@ ID-uri, nu nume (roleId, employeeId, floorConfigId). Caută înainte de a crea. 
 5. **Verifică înainte să spui „gata".** Citește rezultatul lui `create_employee`: spune ce permite rolul (marcare pe POS, încasare, PIN) și avertizează dacă omul n-are încă nici PIN, nici parolă. Compară cu ce a cerut userul; dacă ceva lipsește, rezolvă acum. La îndoială, `describe_role(roleId)` → `operationalAccess` + `accessWarnings`.
 6. Import în masă: `bulk_create_employees(brandId*, employees[], locationId)`.
 7. **Acces la asistentul AI** (Claude, ChatGPT, Codex, Symbai Connect) pentru un coleg: `grant_employee_ai_access(employeeName sau employeeId, readAll?, tokenValidityDays?)`, numai din conexiunea unui administrator. Întoarce un link de confirmare (30 de minute): administratorul își scrie acolo parola și codul de pe email; tu nu scrii parola. Angajatul are nevoie de email unic în fișă și de rol activ. Pașii de conectare ai angajatului: skill-ul `conecteaza-symbai`.
+   Cine are deja acces și până când: `get_employee_ai_access(employeeName?/employeeId?)` (fără angajat = toți activii). Oprirea (plecare din firmă, alt post): `revoke_employee_ai_access(employeeName/employeeId)` arată întâi ce se oprește, apoi `confirm: true` după acordul omului; tot numai din conexiunea unui administrator. Nu dezactivează fișa și nu schimbă rolul.
 
 ## (b) Creează/editează rol + permisiuni
 
