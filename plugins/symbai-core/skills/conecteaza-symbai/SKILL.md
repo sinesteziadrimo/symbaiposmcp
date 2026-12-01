@@ -1,6 +1,6 @@
 ---
 name: conecteaza-symbai
-description: Configurează sau repară conexiunea MCP Symbai (Claude Code / Codex) prin Symbai Connect + OAuth nominal și explică DE CE lipsesc tool-uri. La „nu apar tool-urile Symbai", „văd puține tool-uri / lipsesc furnizorii, meniurile", „acces refuzat", „401", „am schimbat calculatorul", „echipa Symbai nu poate intra pe PC", „suport tehnic", „antivirusul a scos agentul".
+description: Configurează sau repară conexiunea MCP Symbai (Claude Code / Codex) prin Symbai Connect + OAuth nominal și explică DE CE lipsesc tool-uri. La „nu apar tool-urile Symbai", „văd puține tool-uri / lipsesc furnizorii, meniurile", „acces refuzat", „401", „Token invalid, expirat sau revocat", „s-a deconectat firma de Claude / Codex", „cere să mă loghez din nou", „Autorizare necesară", „am schimbat calculatorul", „echipa Symbai nu poate intra pe PC", „suport tehnic", „antivirusul a scos agentul".
 ---
 
 # Conectează sau repară Symbai
@@ -48,6 +48,27 @@ ACUM. Autentificarea pornește și se întoarce imediat; rezultatul apare la urm
 
 Ordinea normală când cineva zice „nu-mi merge": `connection_status` → dacă lipsește
 un acces, cere-l proprietarului → după ce l-a dat, `connect_repair`.
+
+## Reautorizare în browserul asistentului (o firmă s-a deconectat de Claude sau Codex)
+
+Semne: serverul firmei (`symbai`, `symbai-<firmă>`, `symbai-accounting-…`) nu se mai conectează și aplicația spune că trebuie logare din nou; un apel întoarce „Token invalid, expirat sau revocat” ori 401; în panoul Connect, la firmă, scrie „Autorizare necesară pe <calculator>”. Se întâmplă când accesul nominal expiră sau e revocat: licența calculatorului și celelalte firme pot merge în continuare (cazul real din 28.11.2026: Riverside căzut, Senneville, hello și fabrica active).
+
+Nu trimite omul la `/mcp`, în terminal, în panou sau după chei și nu căuta tokenuri salvate pe calculator. Faci tu tot, până la pagina în care omul doar se loghează:
+
+1. Deschide panoul cu browserul asistentului: `symbai-browser` `navigate` la `http://127.0.0.1:5196/#connections`.
+2. Apasă „Reautorizează accesul” la firma căzută și la asistentul în care lucrezi ACUM (Claude Code sau Codex). Fiecare firmă e un `article.company-row`, cu câte un bloc `.company-access` pe asistent. Pentru POS potrivește după adresă (`riverside.symbai.app`), pentru Accounting după nume sau CUI (toate au aceeași adresă):
+   ```js
+   const firma = 'riverside.symbai.app', asistent = 'Claude Code'; // sau 'Codex'
+   const row = [...document.querySelectorAll('article.company-row')].find(a => a.innerText.includes(firma));
+   const acc = [...row.querySelectorAll('.company-access')].find(d => d.innerText.startsWith(asistent));
+   acc.querySelector('button').click();
+   ```
+3. Ia linkul de autorizare: după 3–6 secunde, în pagina panoului, `(await (await fetch('/api/status')).json()).operation.output` conține adresa `https://hub.symbai.app/oauth/authorize?…` (sau adresa de autorizare a Accounting). Recitește o dată sau de două ori dacă nu a apărut încă.
+4. Deschide linkul în browserul asistentului (`navigate`, de preferat într-un tab nou). Aplicația asistentului poate deschide aceeași pagină și în browserul obișnuit al omului; merge oricare, prima autorizare câștigă.
+5. Spune-i omului, scurt: „Am deschis pagina de autorizare Symbai în fereastra «Browserul asistentului Symbai». Pune userul și parola, apoi codul primit pe email, și apasă Autorizează. Spune-mi când ai terminat.” Parola și codul le introduce numai omul. Fereastra de autorizare expiră în câteva minute, deci cere-i să o facă acum.
+6. După „gata”: reconectează serverul. În Claude Code o căutare `ToolSearch` care conține numele serverului (ex. `+mcp__symbai__ verifica_conexiune`) îl reconectează; în Codex, dacă uneltele nu apar, reia conversația. Confirmă cu `verifica_conexiune` (POS) sau `get_connection_identity` (Accounting) și verifică în panou că la firmă scrie „Acces la firmă verificat”. Abia apoi continuă cererea omului.
+
+Dacă panoul nu se deschide sau `symbai-browser` lipsește, folosește `connect_repair` (deschide autorizarea în browserul obișnuit al omului) și spune-i în ce browser s-a deschis pagina. Dacă panoul arată că lipsește tot accesul firmei, nu doar autorizarea, urmează diagnosticul de mai sus: atunci accesul îl dă proprietarul, iar autorizarea vine după.
 
 ### Dacă uneltele astea nu există
 
@@ -114,7 +135,7 @@ Le folosești **după** ce ai citit `stare` și `explicatie`, ca să traduci —
 ## Alte situații
 
 - **Consum mare / limita de 5 ore / „prea multe unelte”:** urmează [consumul asistentului](../../knowledge/consum-asistent.md). Separă catalogul disponibil de definițiile încărcate, istoricul lung și monitorizările simultane. Păstrează modelul și contextul util; nu cere reconectarea Symbai pentru o limită a furnizorului AI.
-- **401 sau „conexiune expirată” după ce mergea:** verifică `connection_status`, apoi `connect_repair`. Mesajul clientului nu dovedește că accesul a expirat. Confirmă rezultatul printr-un apel `verifica_conexiune` în aceeași conexiune; dacă reușește, spune că accesul funcționează acum. Cere o autentificare nouă numai când diagnosticul o indică. Nu reinstala și nu șterge conexiuni pe baza avertizării singure.
+- **401 sau „conexiune expirată” după ce mergea:** dacă panoul Connect arată „Autorizare necesară” la acea firmă, urmează „Reautorizare în browserul asistentului” de mai sus; altfel verifică `connection_status`, apoi `connect_repair`. Mesajul clientului nu dovedește că accesul a expirat. Confirmă rezultatul printr-un apel `verifica_conexiune` în aceeași conexiune; dacă reușește, spune că accesul funcționează acum. Cere o autentificare nouă numai când diagnosticul o indică. Nu reinstala și nu șterge conexiuni pe baza avertizării singure.
 - **Server în actualizare / temporar indisponibil:** păstrează conexiunea existentă și reîncearcă după intervalul indicat. Explică indisponibilitatea temporară; nu o prezenta drept expirarea sau revocarea accesului.
 - **Angajat inactiv:** proprietarul reactivează contul POS, apoi acordă din nou accesul nominal.
 - **Calculator schimbat:** instalează Pachetul personalizat pe noul calculator; îl înlocuiește automat pe cel vechi.
