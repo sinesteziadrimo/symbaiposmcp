@@ -107,7 +107,7 @@ Aceleași reguli se aplică pe **ecranele web de Producție** (tab-urile Execuț
 
 **Lot neplanificat la post**: pe tableta stației, „Ce pregătim?” arată fluxurile permise acolo; operatorul alege produsul și cantitatea, fără să treacă prin planificare (dacă politica stației permite).
 
-**Ecranele stațiilor prin asistent**: `list_workstation_screens(brandId, locationId)` și `update_workstation_screen` (când se declară cantitatea — în timpul lucrului sau la finalizare; modul ecranului — ghidat / focus / tablou; butonul de revenire la stații; numele).
+**Ecranele stațiilor prin asistent**: `list_workstation_screens(brandId, locationId)` și `update_workstation_screen` (când se declară cantitatea — în timpul lucrului sau la finalizare; modul ecranului — ghidat / focus / tablou; butonul de revenire la stații; numele). Varianta **„Simplu cu lot”** (`simpleView.lotStrip:true`, împreună cu `onlyTiles:true`): deasupra produselor apare banda „La post” cu lotul din care se consumă fiecare ingredient; operatorul scanează eticheta sacului doar când îl deschide, iar declarările consumă din lotul acela.
 
 ### Cererile de materiale către depozit
 Operația cere materialele, iar depozitul (Symbai Staff → „Cereri din producție”) le pregătește într-un recipient, le ridică și le predă la post.

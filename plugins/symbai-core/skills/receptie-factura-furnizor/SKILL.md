@@ -192,6 +192,8 @@ Aceeași livrare poate ajunge de trei ori: poza de la recepție, avizul șoferul
 
 **Ce blochează legarea rapidă (și e bine că o blochează):** dacă recepția a fost deja decontată în contabilitate (marfa primită nefacturată e închisă), legarea din pagină se refuză — se face prin contabilitate. La fel, facturile venite din contabilitate au identitatea înghețată: se mai poate schimba doar conversia de ambalaj.
 
+**Articol de pe aviz care n-a venit deloc (primit 0):** nu blochează legarea avizului de factură și nu așteaptă factură; `preview_reception_invoice_link` îl numără separat (`nothingReceivedLineCount`). Dacă factura totuși îl facturează, e o diferență de cantitate de lămurit cu furnizorul.
+
 **Verificarea fizică a mărfii:** recepția se marchează „conformă" sau „cu diferențe" + notă (`list_receptions_to_review`, `mark_reception_reviewed`). E o informație pentru echipă și pentru contabil — nu blochează legarea; blochează doar marcarea recepției ca verificată, până rezolvi nota de diferență.
 
 **Igienă:** `/inventory/inbox-quality` (eFacturi fără NIR, ciorne vechi, mapări slabe) + badge-ul roșu din Reconciliere. `list_received_efactura` exclude automat documentele înlocuite — dacă userul „vede două", una e cea înlocuită, vizibilă doar în aplicație.

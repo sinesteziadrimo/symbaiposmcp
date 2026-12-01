@@ -1,6 +1,6 @@
 ---
 name: programeaza-postare
-description: Creează, programează, modifică, aprobă și publică postări pe social media (Facebook, Instagram, TikTok etc.). La „fă o postare", „programează pe Facebook mâine la 7", „postează oferta de azi pe Instagram", „modifică postarea", „aprobă postarea", „postează acum".
+description: Creează, programează, modifică, aprobă și publică postări pe social media (Facebook, Instagram, TikTok etc.). La „fă o postare", „programează pe Facebook mâine la 7", „postează oferta de azi pe Instagram", „modifică postarea", „aprobă postarea", „postează acum", „am postat direct pe Facebook și nu apare în calendar", „adu reel-urile de pe Instagram".
 ---
 
 # Programează o postare social media
@@ -44,6 +44,7 @@ Pentru TikTok citește `knowledge/tiktok-publicare.md`: conectare OAuth, video/f
 - **Hashtag-uri reutilizabile:** `list_hashtag_groups`, `create_hashtag_group`, `update_hashtag_group`, `delete_hashtag_group` — seturi de hashtag-uri pe care le inserezi în `content`.
 - **Google Business:** pentru postări pe fișa Google (Maps/Search) folosește `gbp_create_post` (vezi skill-ul SEO/Maps) — confirmă conținutul, apare public.
 - Vezi ce e programat: `list_social_posts` (filtrabil pe `status`: scheduled/draft/published și pe `approvalStatus`: pending/approved/rejected).
+- **Postat direct pe Facebook/Instagram și nu apare în calendar** (din Meta Business Suite sau din aplicația de pe telefon, inclusiv reel-uri și story-uri): `sync_social_posts_from_meta(brandId sau brand, days?)` le aduce în Symbai cu poza/clipul, ca butonul „Sync Meta”; pentru ce s-a pus azi ajunge `days: 2`. Nu publică și nu schimbă nimic pe pagină, nu dublează ce există deja; story-urile se pot aduce doar cât sunt active (24 de ore). Apoi recitește cu `list_social_posts`. Nu-l trimite pe om să apese butonul. Comentariile noi vin cu `sync_social_inbox`, nu de aici.
 - Vezi ce a mers bine după publicare: `get_social_top_posts(metric: "engagement" | "reach" | "views", windowDays?, platform?)` pentru clasament și `get_social_post_performance(postId?)` pentru detaliu. Acestea citesc LIVE din Meta pentru Facebook/Instagram. Pentru TikTok folosește `get_tiktok_post_status(brandId,postId,includeInsights:true)` pentru metricile native disponibile. Dacă platforma nu întoarce insights, spune „indisponibil” cu motivul, nu zero.
 - Detalii concept în `knowledge/marketing-social.md`.
 - Necesită scriere pe modulul „Marketing & Social Media"; dacă lipsește, îndrumă spre portal Hub → Acces AI.

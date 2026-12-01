@@ -49,6 +49,7 @@ description: Conectează contul Meta la Symbai pas cu pas (pagina Facebook, Inst
 ## Final
 
 - `verifica_integrare(serviciu:"meta",brandId,expectedFacebookPageId)` o ultimă dată → raportează pagina confirmată și starea reală a funcțiilor cerute. Nu afirma că totul este verde dacă mai există lipsuri. Dacă utilizatorul dorește, propune o primă postare cu skill-ul `programeaza-postare`.
+- Postările deja publicate pe pagină (și cele puse ulterior direct din Meta sau de pe telefon) se aduc în calendarul Symbai cu `sync_social_posts_from_meta`; dacă răspunde că brandul nu are cont conectat, înseamnă că legătura de mai sus nu e activă.
 
 ## Capcane frecvente (spune-le PREVENTIV, nu după eșec)
 

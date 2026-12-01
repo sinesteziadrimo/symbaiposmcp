@@ -1,6 +1,6 @@
 ---
 name: gestioneaza-service-desk
-description: Symbai Service Desk pe rolul omului — tichete de suport, cozi și termene, răspunsuri către clienți, intervenții la client, incident major, aprobări, probleme și schimbări, cunoștințe, clienți și sedii, proiecte, echipamente și exemplare cu serie, garanția la producător, print și licențe, gardă, configurare, facturarea suportului și rolurile prestabilite. Plus zona Implementare și fișa unică a clientului: planul proiectelor, procese-verbale de predare, puneri în funcțiune, certificate de garanție, CMR, marfa primită, situații de lucrări, filele zonelor. La „ce am de făcut azi”, „dă-mi următorul tichet”, „deschide un tichet”, „răspunde-i clientului”, „ce am de aprobat”, „unde e aparatul cu seria X”, „cum stăm cu clientul X”, „fă rolurile pentru service desk”, „e în garanție imprimanta de la X”, „ce i-am trimis clientului”, „fă procesul-verbal de predare”, „fă CMR-ul”, „cât s-a executat din deviz”, „ce a venit pentru clientul Y”, „ce proiecte întârzie”, „arată fila Rețea”.
+description: Symbai Service Desk pe rolul omului — tichete de suport, cozi și termene, răspunsuri către clienți, intervenții la client, incident major, aprobări, probleme și schimbări, cunoștințe, clienți și sedii, proiecte, echipamente și exemplare cu serie, garanția la producător, print și licențe, gardă, configurare, facturarea suportului (tarif fără contract, minim, rotunjire, drum, pachete de ore), garanția pe tichet, inventarierea bunurilor din clădiri, magazii și rafturi și rolurile prestabilite. Plus zona Implementare și fișa unică a clientului: planul proiectelor, procese-verbale de predare, puneri în funcțiune, certificate de garanție, CMR, marfa primită, situații de lucrări, filele zonelor. La „ce am de făcut azi”, „dă-mi următorul tichet”, „deschide un tichet”, „răspunde-i clientului”, „ce am de aprobat”, „unde e aparatul cu seria X”, „cum stăm cu clientul X”, „fă rolurile pentru service desk”, „e în garanție imprimanta de la X”, „ce i-am trimis clientului”, „fă procesul-verbal de predare”, „fă CMR-ul”, „cât s-a executat din deviz”, „ce a venit pentru clientul Y”, „ce proiecte întârzie”, „arată fila Rețea”, „inventariază bunurile din clădirea B”, „trimite inventarul colegilor”, „facturăm minim o oră”, „le-am vândut un pachet de 20 de ore”.
 ---
 
 # Service Desk — lucrezi ca omul conexiunii, cu drepturile lui
@@ -30,6 +30,24 @@ Lucrul cu clientul are trei zone: **Vânzare** (CRM), **Implementare** (planul p
 - Filele zonelor (cu dreptul de setări): `get_work_areas`, `configure_work_area_tabs` — întâi `dryRun`, apoi salvat cu acordul omului. Rețeaua, printul și licențele, mentenanța și echipamentele clienților stau din start în fișa clientului, nu ca file.
 
 Rețetele pas cu pas sunt în `knowledge/service-desk.md` (14–20).
+
+## Tichet, garanție și facturare
+
+- **Fișa tichetului** (`get_service_desk_ticket`) spune singură dacă echipamentul de pe tichet e în garanție și are mentenanță și, când clientul a trecut prin implementare, ce s-a instalat la el și ce a rămas neterminat (fișa de predare). Spune-le omului pe scurt, din propozițiile primite.
+- **Reparație în garanție:** timpul (`log_service_desk_time`) și piesele (`add_service_desk_material`) ies singure nefacturabile când echipamentul e în garanție. Marchezi facturabil doar când omul spune că defectul nu e acoperit.
+- **Revizie din planul de mentenanță:** programeaz-o în fereastra agreată cu clientul; rezultatul spune dacă ai ieșit din ea și atunci întrebi omul dacă clientul a acceptat altă oră.
+- **Cum se facturează timpul la toți clienții** (tariful pe oră fără contract, minimul pe intervenție, rotunjirea, drumul gratuit / ca timp / cu taxă fixă) → `save_service_desk_settings`, câmpul de facturare; trimiți doar ce se schimbă. **Contractul unui client** (ore incluse pe lună, pachet de ore plătit în avans, abonament cu tot inclus, pe toată firma clientului, cu reviziile incluse) → `save_service_desk_support_plan`. Ambele doar la vorba omului; se aplică orelor încă nefacturate.
+- **Șeful de echipă** vede în „Ziua mea” (`get_service_desk_my_day`) și intervențiile colegilor rămase deschise după ora de sfârșit: spune-i care sunt, ca să fie încheiate sau anulate.
+
+## Bunurile firmei: locuri și inventariere
+
+Bunurile (mobilier, calculatoare, scule, vehicule) stau pe un arbore de locuri — clădiri, etaje, încăperi, magazii — și, în gestiunile cu plan, pe zone, rafturi și poziții. Nu e inventarul de marfă din Stocuri: acela e skill-ul `gestioneaza-stocuri`.
+
+- „Cum stă inventarul pe clădiri” → `get_service_desk_place_inventory`; „unde pot pune bunul, ce rafturi are magazia” → `list_service_desk_placement_options`; „al cui e codul ăsta” → `scan_service_desk_code`.
+- **Pornești** cu `start_service_desk_asset_audit` (un loc, o gestiune sau doar un raft al ei, bunurile unui om, un sondaj); întâi `previewOnly` ca să-i spui omului câte bunuri intră.
+- **Numără mai mulți deodată:** `send_service_desk_asset_audit` dă lista colegilor (fiecare toată lista ori doar o clădire / un loc), fiecărui om care răspunde de bunuri, ori un link fără cont (de ex. pentru paznic). Ce notează fiecare apare la toți.
+- **Notezi** cu `count_service_desk_asset_audit`: bunul găsit și locul sau raftul unde e, lipsa, starea. Eticheta unui loc sau a unui raft nu notează nimic: spune unde se numără de acum. Un rând cu mai multe bucăți cere câte s-au găsit — întreabă omul, nu ghici.
+- **Rezultatul** (găsit la loc, în alt loc, lipsă, în plus, necunoscut) → `get_service_desk_asset_audit`; încheierea → `close_service_desk_asset_audit`, doar la vorba omului.
 
 ## Ce face fiecare rol prin asistent
 

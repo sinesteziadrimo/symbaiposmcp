@@ -149,4 +149,5 @@ Pentru sarcini reale folosește skill-ul `gestioneaza-sarcini`. Pentru fabrici f
 - „Ce vede bucătarul?" → `kitchen_staff`, cu sarcinile și comenzile KDS autorizate, fără ecrane de fabrică/depozit doar pentru că numele rolului conține „bucătar".
 - „Vreau să printez eticheta unui container de pe telefon" → în Symbai Staff: Fabrică → Scan (scanează containerul) → Etichete → „Printează ultimul container scanat"; verifică apoi prin `exec_get_container_info`.
 - „De ce nu vede agentul X CRM-ul?" → verifică rolul real în Personal și permisiunea de acces CRM; preview-ul nu acordă permisiuni.
+- „De ce nu vede implementatorul fila Implementări / pornește pe alt ecran?" → `get_staff_app_config`: rezumatul numește oamenii care nu pot deschide primul ecran al rolului lor. Implementările cer un cont Avansat (implementatorul lucrează prin asistentul lui): tipul contului Avansat din Personal → fișa angajatului sau un drept de nivel Avansat pe rol. „Toate aliniate” la aspect nu înseamnă că omul poate intra.
 - „De ce arată alt logo?" → versiune veche de aplicație sau cache — recomandă actualizarea aplicației; dacă persistă, trimite ticket.

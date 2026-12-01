@@ -52,6 +52,7 @@ Folosește `confirm:true` și, unde este cazul, `applyDirect:true` în baza mand
 - **Masa a rămas ocupată** deși nota e închisă → `release_stuck_table(tableId, reason)`, doar după ce `list_stuck_payments` confirmă că masa n-are notă activă.
 - **Nota agățată de o plată care n-a avut loc** („scrie că plata e în curs”) → `release_payment_lock(orderId, reason)` (motiv de minim 10 caractere). Serverul refuză dacă găsește dovezi că s-au luat bani.
 - **Sesiune de card GP incertă** (`gps_…`) → verifici FIZIC pe terminal sau în aplicația băncii, apoi `resolve_uncertain_card_payment(sessionId, outcome:"charged"|"not_charged", reason)`. O alegere ghicită încasează de două ori sau lasă nota neplătită — nu ghici.
+- **Anulare sau rambursare pe card fără rezultat** → nota rămâne blocată până se lămurește; nu o debloca și nu o încasa din nou. Urmezi pasul din `list_stuck_payments` (anularea revine singură în cel mult un sfert de oră; rambursarea o închide managerul în Control Card GP → „Verifică rambursarea GP”). Detalii: `depaneaza-plata-card`.
 - **Copie a notei de plată** → `reprint_order_bill(orderId | orderNumber, printerId?)`: copie nefiscală a ultimei note tipărite, nu bon fiscal nou. Pentru un bon care n-a ieșit deloc: `retry_print_job` / `reprint_print_job_elsewhere`.
 Toate cer acordul omului înainte de apel (se aplică direct) și apar în jurnal.
 

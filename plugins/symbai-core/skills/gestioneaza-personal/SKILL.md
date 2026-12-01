@@ -1,6 +1,6 @@
 ---
 name: gestioneaza-personal
-description: Personalul — angajați (PIN/parolă), roluri & permisiuni, ture cu raionul corect pentru rutarea QR, Program Salon, contracte și salarizare, beneficii de masă cu buget, schimbarea unității. La „adaugă angajat", „programează tură", „pune ospătarul pe raion", „de ce nu intră comanda QR la ospătar", „fă contract", „masa personalului / beneficiu personal", „de ce nu se aplică beneficiul", „trimite programul pe categorii”.
+description: Personalul — angajați (PIN/parolă), roluri & permisiuni, ture cu raionul corect pentru rutarea QR, Program Salon, contracte și salarizare, beneficii de masă cu buget, schimbarea unității. La „adaugă angajat", „programează tură", „pune ospătarul pe raion", „de ce nu intră comanda QR la ospătar", „fă contract", „masa personalului / beneficiu personal", „de ce nu se aplică beneficiul", „trimite programul pe categorii”, „dă-i acces AI lui X”.
 ---
 
 # Gestionează personalul — angajați, roluri, ture, raioane, contracte
@@ -37,6 +37,7 @@ ID-uri, nu nume (roleId, employeeId, floorConfigId). Caută înainte de a crea. 
 4. **Cine intră cu parolă** (manageri, birou): `create_employee(..., email, sendPasswordLink:true)` — primește pe email linkul și își alege singur parola; pentru cine lucrează și pe POS adaugă `sendPinLink:true`. Asta îl face și utilizator activ.
 5. **Verifică înainte să spui „gata".** Citește rezultatul lui `create_employee`: spune ce permite rolul (marcare pe POS, încasare, PIN) și avertizează dacă omul n-are încă nici PIN, nici parolă. Compară cu ce a cerut userul; dacă ceva lipsește, rezolvă acum. La îndoială, `describe_role(roleId)` → `operationalAccess` + `accessWarnings`.
 6. Import în masă: `bulk_create_employees(brandId*, employees[], locationId)`.
+7. **Acces la asistentul AI** (Claude, ChatGPT, Codex, Symbai Connect) pentru un coleg: `grant_employee_ai_access(employeeName sau employeeId, readAll?, tokenValidityDays?)`, numai din conexiunea unui administrator. Întoarce un link de confirmare (30 de minute): administratorul își scrie acolo parola și codul de pe email; tu nu scrii parola. Angajatul are nevoie de email unic în fișă și de rol activ. Pașii de conectare ai angajatului: skill-ul `conecteaza-symbai`.
 
 ## (b) Creează/editează rol + permisiuni
 

@@ -36,7 +36,7 @@ Din campaniile planului, lansează concret — fiecare prin skill-ul lui, mereu 
 
 ## C. Revizuiește și realocă (lunar — bucla care face diferența)
 
-1. `get_marketing_scorecard(days:30)` + `compare_attribution_models(days:30)` — tabloul executiv și atribuirea onestă înainte de realocări; apoi `list_quarterly_marketing_plans` → `review_quarterly_marketing_plan(planId)` pentru progresul planului.
+1. Dacă echipa postează și direct pe Facebook/Instagram, adu întâi postările lunii cu `sync_social_posts_from_meta(brandId, days:31)`, ca revizuirea să vadă tot calendarul. Apoi `get_marketing_scorecard(days:30)` + `compare_attribution_models(days:30)` — tabloul executiv și atribuirea onestă înainte de realocări; apoi `list_quarterly_marketing_plans` → `review_quarterly_marketing_plan(planId)` pentru progresul planului.
 2. **Dacă rezultatele depășesc pragurile agreate**, după verificarea volumului, întârzierilor și măsurării:
    - `get_ad_campaign_insights` pe campaniile active/slabe ca să vezi spend, CTR, CPC, CPA, conversii și ROAS. Folosește `get_ad_campaign_status` doar pentru status Meta/eroare.
    - `what_if_marketing_budget(brandId, baselineSplit, newSplit)` — simulează mutarea banilor de pe canalul slab pe cel cu ROAS mai bun ÎNAINTE să muți efectiv.
