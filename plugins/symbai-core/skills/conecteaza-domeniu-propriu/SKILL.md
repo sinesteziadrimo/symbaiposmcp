@@ -61,6 +61,10 @@ nslookup -type=SOA firma.ro <server>
 
 Toate serverele trebuie să dea același CNAME (spre `.symbai.app`), același TXT și **același număr de serie (serial) în SOA**. Serial diferit sau răspuns diferit = serverele nu sunt sincronizate; asta se repară doar la firma care ține DNS-ul.
 
+Verifică și **adresa fiecărui server**: `nslookup ns3.registrar.ro` → IP-ul la care duce numele lui. Compar-o cu adresa trecută pentru același server în panoul registrarului (lista „servere de nume” cu IP-uri). Dacă diferă, cine caută serverul după nume ajunge la o mașină veche, cu zona veche, chiar dacă în panou totul arată bine. Asta n-o poate repara omul din panoul domeniului: firma de DNS trebuie să schimbe adresa numelui serverului ei (sau să scoată zona de pe mașina veche). Spune-i omului exact fraza de trimis: „numele nsX.firma-dns.ro duce la <IP vechi>, iar zona bună e pe <IP nou>”.
+
+Când instanța are verificarea pe servere, `verify_website_domain` întoarce în `dnsCheck.nameservers` răspunsul fiecărui server (adresă, ce dă, serial) și în `dnsCheck.nameserverMismatch` serverele greșite. Folosește-le direct, apoi confirmă cu `nslookup`.
+
 Pentru domenii `.ro`, verifică și ce servere sunt trecute la registru (ROTLD), pentru că un server vechi rămas în listă poate servi o zonă veche:
 ```
 nslookup -type=NS ro.
@@ -70,7 +74,7 @@ Serverele întoarse de registru sunt cele care contează; fiecare trebuie să r�
 
 ## Diagnostic după simptom
 
-- **„SSL: Validare DNS / pending_validation” de peste o oră, deși Symbai zice că DNS-ul e corect.** Aproape mereu un server DNS al domeniului dă încă zona veche. Rulează verificarea pe fiecare server (mai sus). Dacă unul trimite `www` spre un IP vechi sau are alt serial: omul cere firmei de domenii să șteargă zona veche de pe acel server sau să republice zona corectă cu un serial mai mare decât cel vechi (un serial mai mic nu înlocuiește automat o zonă cu serial mai mare). Abia după ce toate serverele răspund la fel, rulează `verify_website_domain`.
+- **„SSL: Validare DNS / pending_validation” de peste o oră, deși Symbai zice că DNS-ul e corect.** Aproape mereu un server DNS al domeniului dă încă zona veche. Rulează verificarea pe fiecare server (mai sus). Dacă unul trimite `www` spre un IP vechi sau are alt serial: omul cere firmei de domenii să șteargă zona veche de pe acel server sau să republice zona corectă cu un serial mai mare decât cel vechi (un serial mai mic nu înlocuiește automat o zonă cu serial mai mare). Dacă în panoul registrarului serverele au IP-uri bune, dar `nslookup <server>` dă alt IP, numele serverului duce la mașina veche (vezi „adresa fiecărui server”). Abia după ce toate serverele răspund la fel, rulează `verify_website_domain`.
 - **CNAME „greșit”, cu adrese IP în loc de `.symbai.app`.** Un A/AAAA vechi pe `www`, un redirect pe `www`, sau proxy Cloudflare portocaliu. Șterge/oprește-le.
 - **TXT lipsă, deși omul zice că l-a pus.** Numele e dublat (`_cf-custom-hostname.www.firma.ro.firma.ro`) sau pus pe domeniul simplu. Verifică cu `nslookup` exact numele.
 - **Verificare „În așteptare” (nu doar SSL).** TXT-ul sau CNAME-ul nu se văd încă. Propagarea durează de la minute la câteva ore; dacă după 2 ore tot nu se vede nimic pe serverele domeniului, înregistrarea e greșită, nu „propagarea”.
