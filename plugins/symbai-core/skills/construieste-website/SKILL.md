@@ -8,6 +8,8 @@ description: Construiește și configurează site-ul public / magazinul online p
 Proprietarul vrea un **site public / magazin** care arată și funcționează bine — fără să umble prin builder. Tu faci munca prin **tool-urile MCP** (date + acțiuni reale pe instanța lui) și-i **arăți** rezultatul deschizând pagina cu link direct + screenshot. Vorbește pe limba lui de business („site", „magazin", „pagina Despre", „filtre", „categorii") — niciodată „MCP/tool/component/JSON".
 
 ## Înainte de orice
+Pentru a pune site-ul pe domeniul propriu al firmei (www.firma.ro: DNS la registrar, certificat HTTPS, publicare pe domeniu) urmează **[conecteaza-domeniu-propriu](../conecteaza-domeniu-propriu/SKILL.md)**. Verificarea se face pe fiecare server DNS al domeniului, nu doar pe cel public.
+
 Pentru magazine, hoteluri și parcuri, citește **[website-teme-editoriale.md](../../knowledge/website-teme-editoriale.md)**: compoziții fotografice, capitole manuale, configurare pe brand și ancore pentru navigare. Verifică disponibilitatea în catalogul live înainte de aplicare.
 
 Pentru fabrici alimentare/nealimentare, animații create de agent sau pictograme proprii de ingrediente, citește **[website-fabrici-animatii-proprii.md](../../knowledge/website-fabrici-animatii-proprii.md)**. Folosește identitățile reale și websiteId exact, verifică schema live și transferă imaginile prin prepare_website_image_upload → PUT → finish_website_image_upload.

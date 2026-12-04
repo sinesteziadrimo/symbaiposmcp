@@ -117,6 +117,7 @@ Modificări, anulări și refaceri: citește [Corectarea recepțiilor prin MCP](
 | „Nu primește push" | `get_push_consent_status` | `send_test_push` |
 | „De ce nu apar în Google?" | `audit_website_seo`, `get_seo_provider_status` | skill `optimizeaza-seo` |
 | „Magazinul online are probleme" | `audit_shop_health` | skill `construieste-website` |
+| „Site-ul nu merge pe domeniul meu / HTTPS nu se emite" | `list_website_domains`, `verify_website_domain` (citește `dnsCheck`) | `nslookup` pe fiecare server DNS al domeniului; skill `conecteaza-domeniu-propriu` |
 | „Prezentarea iese plată" | `check_presentation_health` | skill `construieste-prezentare` |
 | „Chatul de pe site / recepționerul nu răspunde" | — (funcție retrasă) | skill `creeaza-agent-client`; pe WhatsApp → `monitorizeaza-whatsapp` |
 | „Copierea site-ului s-a oprit?" | `get_clone_crawl_status` | skill `copiaza-website` |

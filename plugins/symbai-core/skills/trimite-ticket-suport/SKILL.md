@@ -24,7 +24,7 @@ Când lucrezi pe o problemă deja raportată sau omul întreabă de tichete, cit
 ## A. Utilizatorul cere explicit (problemă / reclamație / suport)
 
 1. Adună detaliile: CE a încercat, CE s-a întâmplat, CE se aștepta să se întâmple. La probleme, include pașii de reproducere și unde apare (pagina, modulul).
-2. La probleme: încearcă ÎNTÂI să rezolvi tu (verifică datele cu tool-urile de citire, explică pașii corecți din `knowledge/`). Deschide ticket doar dacă chiar e nevoie de echipa Symbai.
+2. La probleme: încearcă ÎNTÂI să rezolvi tu (verifică datele cu tool-urile de citire, explică pașii corecți din `knowledge/`). Deschide ticket doar dacă chiar e nevoie de echipa Symbai. Domeniu propriu sau certificat HTTPS blocat: întâi verificarea pe fiecare server DNS al domeniului din [conecteaza-domeniu-propriu](../conecteaza-domeniu-propriu/SKILL.md); de cele mai multe ori cauza e la firma de domenii, nu la Symbai.
 3. Întreabă-l dacă vrea să fie anunțat pe email când echipa răspunde sau rezolvă (opțional — `emailContact`). Pe conexiunea nominală (POS 19.3.820 sau mai nou) numele și emailul de contact se iau din fișa angajatului: nu le mai cere. Trimite `emailContact` doar când vrea altă adresă; numai atunci primește și confirmarea de primire pe email.
 4. Confirmă pe scurt ce trimiți (rândurile pe limba omului, vezi [Cum scrii descrierea](#cum-scrii-descrierea)), apoi apelează `trimite_ticket_symbai`:
    - `tip` — `problema` (nu funcționează), `reclamatie` (nemulțumire), `suport` (vrea ajutor de la echipa tehnică)
