@@ -9,7 +9,7 @@ description: Configurează Bara de platforme (comutatorul de sus Livrări / POS 
 
 | Suprafață | Ce conține | Implicit |
 |---|---|---|
-| **Web / tabletă** | `deliveries` (Livrări), `pos` (POS), `qr` (Comenzi Client), `reservations` (Rezervări), `hotel` (Recepție hotel), `housekeeping` — maxim 5, în ordinea aleasă; `posTarget` = unde duce tab-ul POS (`auto`, `/pos/waiter`, `/pos/bar`, `/pos/reception`) | pornită, fără Housekeeping |
+| **Web / tabletă** | `deliveries` (Livrări), `pos` (POS), `qr` (Comenzi Client), `reservations` (Rezervări), `hotel` (Recepție hotel), `housekeeping`, `pontaj` (Pontaj) — maxim 6, în ordinea aleasă (la un hotel încape Recepția lângă Livrări, POS, Comenzi Client, Rezervări și Pontaj; limita exactă o dă unealta, în `maxTabs`); `posTarget` = unde duce tab-ul POS (`auto`, `/pos/waiter`, `/pos/bar`, `/pos/reception`, `/pos/qsr`) | pornită, fără Housekeeping și Pontaj |
 | **POS mobil** (aplicația de telefon) | `pos` (Mese — planul sălii), `sale` (Vânzare directă, fără masă), `reservations`, `deliveries`, `qr` (Comenzi) — măcar una dintre Mese și Vânzare | **oprită**: ospătarul nu are nevoie de ea |
 
 Pe telefon fiecare **rol** poate avea regula lui: `inherit` (urmează unitatea), `hidden` (fără bară), `unit` (bara cu platformele unității, chiar dacă bara e oprită pentru restul), `custom` (doar platformele alese). Tipic: Ospătarul fără bară, Recepția cu Mese + Vânzare + Rezervări + Livrări + Comenzi.
@@ -28,7 +28,7 @@ Pe telefon fiecare **rol** poate avea regula lui: `inherit` (urmează unitatea),
 ## Cum traduci cererea omului
 | Omul cere… | Apel |
 |---|---|
-| „Pune Rezervările în bara de sus pe tabletă” | `web: { tabs: [ordinea actuală + "reservations"] }` (citește ordinea întâi; maxim 5) |
+| „Pune Rezervările în bara de sus pe tabletă” | `web: { tabs: [ordinea actuală + "reservations"] }` (citește ordinea întâi; maxim 6) |
 | „Scoate Livrările din bară” | `web: { tabs: [restul, fără "deliveries"] }` |
 | „Nu vreau deloc bara pe web” | `web: { enabled: false }` (nu o listă goală) |
 | „Tab-ul POS să deschidă POS Bar” | `web: { posTarget: "/pos/bar" }` |
