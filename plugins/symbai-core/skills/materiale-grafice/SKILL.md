@@ -9,6 +9,7 @@ Userul vrea un material grafic care arată profesionist (afiș, flyer, postare, 
 
 ## Înainte de orice
 1. Citește **`knowledge/materiale-grafice.md`** (tool-urile MCP de materiale grafice + modelul de element cu coordonate FRACȚIONALE + principiile de design + cheatsheet-ul de cereri) și **`knowledge/condu-chrome.md`** (cum arăți rezultatul: deep-link + screenshot = livrabil).
+   Citește și **`knowledge/design-fara-semne-de-ai.md`** (skill: `design-fara-semne-de-ai`): fără degradeu, „sticlă”, emoji de decor sau imagini generate care par ale firmei; o fotografie reală, un mesaj, culorile și litera brandului.
 2. **Context**: `list_brands` (+ `list_locations` dacă userul a numit o locație) → `brandId`. Materialele sunt legate de brand.
 3. **Vezi ce există**: `list_material_designs({brandId})` (materiale salvate) și `list_material_templates()` (șabloanele gata făcute, pe grupele Print / Social / QR — catalogul complet îl vezi la apel).
 
